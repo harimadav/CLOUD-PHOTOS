@@ -10,8 +10,8 @@ import {
   stopFaceProcessingWorker,
 } from './src/jobs/faceProcessingWorker.js';
 
-const server = app.listen(env.port, () => {
-  logger.info(`Telegram Photos Cloud backend listening on http://localhost:${env.port}`);
+const server = app.listen(env.port, '0.0.0.0', () => {
+  logger.info(`Telegram Photos Cloud backend listening on http://0.0.0.0:${env.port}`);
   initializeTelegramClient().catch((err) => {
     logger.warn('Telegram client startup initialization deferred', {
       message: err?.message || 'Unknown error',
