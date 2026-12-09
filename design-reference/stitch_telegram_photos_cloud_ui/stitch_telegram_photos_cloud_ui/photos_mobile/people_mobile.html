@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>People (Mobile) — CLOUD PHOTOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-accent': '#5277D8',
+        'success': '#2E9D68',
+        'on-success': '#242424',
+        'warning': '#E5A13A',
+        'on-warning': '#1A1B21',
+        'light-primary': '#4268C5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#0D409F',
+        'light-secondary': '#515D83',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECF6',
+        'light-on-secondary-container': '#202124',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#202124',
+        'light-surface': '#FFFFFF',
+        'light-surface-sidebar': '#FAFAFC',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F1F3F6',
+        'light-surface-container-high': '#E8EAED',
+        'light-on-surface': '#202124',
+        'light-on-surface-variant': '#5F6368',
+        'light-outline': '#747684',
+        'light-outline-variant': '#E8EAED',
+        'light-error': '#C53935',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8C1D1A',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#253B73',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#B9C5F1',
+        'dark-on-secondary': '#222F52',
+        'dark-secondary-container': '#282A30',
+        'dark-on-secondary-container': '#E2E2EA',
+        'dark-background': '#121319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#121319',
+        'dark-surface-sidebar': '#1A1B21',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A30',
+        'dark-on-surface': '#E2E2EA',
+        'dark-on-surface-variant': '#9AA0A6',
+        'dark-outline': '#8E909E',
+        'dark-outline-variant': '#2F313A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Compact Mobile Header -->
+    <header class="sticky top-0 z-20 h-14 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../mobile-photos/MobilePhotos.html" class="flex items-center gap-gutter-sm min-w-0">
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" class="fill-light-primary dark:fill-dark-primary-container"></rect>
+          <path d="M9.5 21.5H22.2C24.02 21.5 25.5 20.02 25.5 18.2C25.5 16.53 24.25 15.16 22.63 14.95C22.1 11.86 19.41 9.5 16.17 9.5C12.83 9.5 10.07 12.01 9.67 15.25C7.87 15.56 6.5 17.13 6.5 19.02C6.5 20.39 7.84 21.5 9.5 21.5Z" class="fill-light-on-primary/15 dark:fill-dark-primary/20 stroke-light-on-primary dark:stroke-dark-on-primary-container" stroke-width="1.6" stroke-linejoin="round"></path>
+          <circle cx="16.2" cy="16.2" r="3.2" class="stroke-light-on-primary dark:stroke-dark-primary" stroke-width="1.6"></circle>
+          <path d="M16.2 13V14.4M18.9 14.6L17.7 15.3M18.9 17.8L17.7 17.1M16.2 19.4V18M13.5 17.8L14.7 17.1M13.5 14.6L14.7 15.3" class="stroke-light-on-primary dark:stroke-dark-primary" stroke-width="1.3" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">CLOUD PHOTOS</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <a href="../mobile-search/MobileSearch.html" aria-label="Search photos and videos" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </a>
+        <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-primary hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+        <a href="../mobile-settings/MobileSettings.html" aria-label="Account and settings" class="w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center font-label text-label-md">S</a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md pb-24">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">People</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Find and organize photos by the people in them.</p>
+      </div>
+
+      <!-- Compact State Switcher -->
+      <div role="group" aria-label="People view state" class="grid grid-cols-5 p-1 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <button type="button" onclick="setPeopleState(&#39;populated&#39;, this)" class="state-tab py-1 rounded bg-light-surface dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary shadow-sm font-label text-label-sm transition-colors">All</button>
+        <button type="button" onclick="setPeopleState(&#39;empty&#39;, this)" class="state-tab py-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Empty</button>
+        <button type="button" onclick="setPeopleState(&#39;scanning&#39;, this)" class="state-tab py-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Scan</button>
+        <button type="button" onclick="setPeopleState(&#39;loading&#39;, this)" class="state-tab py-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Load</button>
+        <button type="button" onclick="setPeopleState(&#39;error&#39;, this)" class="state-tab py-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Error</button>
+      </div>
+
+      <!-- 1. Populated 2-Column Mobile People Grid (3-col on wider mobile/tablet) -->
+      <div id="people-populated" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+        <!-- Hari -->
+        <article data-person-id="hari" class="person-card relative rounded-md p-gutter-xs flex flex-col items-center text-center">
+          <button type="button" aria-label="Actions for Hari" onclick="openPersonActionSheet(&#39;hari&#39;)" class="absolute top-1 right-1 z-10 w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[18px]">more_vert</span>
+          </button>
+          <a href="MobilePersonGallery.html?person=hari" class="flex flex-col items-center gap-gutter-sm w-full pt-1">
+            <div class="w-28 h-28 rounded-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/80 dark:border-dark-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCc2NTjIO4d5RZnC95LJrDw_MyfKzTFSnfsLsZJKaB0Q_GK9mueKM4jAQyCMTsQaM06pXrlNkGgEe1lA6zde8H_7cTihW1xAi-kiyggiM9imzS-0HiH8-7CDcwD--oeMSOGzDm54XQNyBWHipZMaXwpLXbHj6CDBQ1lxcfEAikwlwDvb0fuZQBfJCB333vz8_S-HsvBwcbZctZjAMjfQJ4f3kAebHSoKlKOmtUbVEzInTlYiE" alt="Hari" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="w-full min-w-0">
+              <h2 data-design-text-token="title-md" class="person-name font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Hari</h2>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">108 photos</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Person 2 -->
+        <article data-person-id="person2" class="person-card relative rounded-md p-gutter-xs flex flex-col items-center text-center">
+          <button type="button" aria-label="Actions for Person 2" onclick="openPersonActionSheet(&#39;person2&#39;)" class="absolute top-1 right-1 z-10 w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[18px]">more_vert</span>
+          </button>
+          <a href="MobilePersonGallery.html?person=person2" class="flex flex-col items-center gap-gutter-sm w-full pt-1">
+            <div class="w-28 h-28 rounded-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/80 dark:border-dark-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGJ2Y8q65TJK0crZe6lgwwwfq61kq0SOeQL9MLvPn9OXHcSnPfzcxm04IyIOK3dJH2DxIqAZrJLEUgkM-R1OkmV7JuofEvpHuTXPOm-vgulFl8LXUQIu1B_SZN-LjBOAJyrnukaZksvj7fQ7zSz-POSdQ8KfvINbYoC2_555jMWAZx2b6gpwI_46QXZPqE-Ir8cCyd3X-FkgPlLPWdf5d3AlJD8Q-fwhwaibrNubC66FCmMIc" alt="Person 2" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="w-full min-w-0">
+              <h2 data-design-text-token="title-md" class="person-name font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Person 2</h2>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">56 photos</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Person 3 -->
+        <article data-person-id="person3" class="person-card relative rounded-md p-gutter-xs flex flex-col items-center text-center">
+          <button type="button" aria-label="Actions for Person 3" onclick="openPersonActionSheet(&#39;person3&#39;)" class="absolute top-1 right-1 z-10 w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[18px]">more_vert</span>
+          </button>
+          <a href="MobilePersonGallery.html?person=person3" class="flex flex-col items-center gap-gutter-sm w-full pt-1">
+            <div class="w-28 h-28 rounded-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/80 dark:border-dark-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrANk2b3_wc3yFQvI65JTTKJNEJjRG8UZTufaYtIgzRapq0nLPyAK09Om5yTqyJEDNqWvXxbzUAOTy_RHCaj4jEClZTMPmMbZEfTXQBWINVyUapPhy1aqNuaYsprEhfjJjvOF4jY1qQhETtE-fhyHGpOYYnuqOVzcomam18brNNYqWgMLJqt4_qHGMPSy40T30iv5vjkX1uX_IPMDZlEO-bqQDGHD6fwg8hJRbE7gpeY_O2iRaomew" alt="Person 3" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="w-full min-w-0">
+              <h2 data-design-text-token="title-md" class="person-name font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Person 3</h2>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">24 photos</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Person 4 -->
+        <article data-person-id="person4" class="person-card relative rounded-md p-gutter-xs flex flex-col items-center text-center">
+          <button type="button" aria-label="Actions for Person 4" onclick="openPersonActionSheet(&#39;person4&#39;)" class="absolute top-1 right-1 z-10 w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[18px]">more_vert</span>
+          </button>
+          <a href="MobilePersonGallery.html?person=person4" class="flex flex-col items-center gap-gutter-sm w-full pt-1">
+            <div class="w-28 h-28 rounded-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/80 dark:border-dark-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBL2uSTYD9_8pKp8nda8VI3eyYlacnkmc5RSAmy3KSeMeWWDTz1IsL-Mn11Dj40tod5F9TQzzPbtmDxea3nQYslW9guLNV4Z-Hrpju8vA3gm2VT9XDLWbnQ4EiDk6dCw6Cw1N5owEFeB6zf7znk2R7gfzRY50NwrbxBInYYjlr-D3VHdZfFvEVJ0W4DV2Y6teoxoDAErP9HiqhYkXi1i_3jf0vKWcPxBFzdSAUtUFwqB3xLlhAW78Y" alt="Person 4" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="w-full min-w-0">
+              <h2 data-design-text-token="title-md" class="person-name font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Person 4</h2>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">12 photos</p>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <!-- 2. Empty State -->
+      <div id="people-empty" class="hidden flex-1 flex flex-col items-center justify-center text-center py-section gap-gutter-md">
+        <div class="w-14 h-14 rounded-full bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[28px]">group</span>
+        </div>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">No people found yet</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xs">People will appear here once faces have been identified in your photos.</p>
+        <a href="../mobile-photos/MobilePhotos.html" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Browse Photos</a>
+      </div>
+
+      <!-- 3. Scanning State -->
+      <div id="people-scanning" class="hidden flex flex-col gap-gutter-md">
+        <div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Finding people in your photos</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">We&#39;re organizing your photos by the people appearing in them.</p>
+            </div>
+            <span class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums shrink-0">64%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+            <div class="h-full w-2/3 bg-light-primary dark:bg-dark-primary rounded-full"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-xs flex flex-col items-center gap-gutter-sm animate-pulse">
+            <div class="w-28 h-28 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            <div class="w-20 h-4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            <div class="w-16 h-3 rounded bg-light-surface-container dark:bg-dark-surface-container-high"></div>
+          </div>
+          <div class="p-gutter-xs flex flex-col items-center gap-gutter-sm animate-pulse">
+            <div class="w-28 h-28 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            <div class="w-20 h-4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+            <div class="w-16 h-3 rounded bg-light-surface-container dark:bg-dark-surface-container-high"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Skeleton Loading State -->
+      <div id="people-loading" class="hidden grid grid-cols-2 gap-gutter-md">
+        <div class="p-gutter-xs flex flex-col items-center gap-gutter-sm animate-pulse">
+          <div class="w-28 h-28 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+          <div class="w-20 h-4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+          <div class="w-16 h-3 rounded bg-light-surface-container dark:bg-dark-surface-container-high"></div>
+        </div>
+        <div class="p-gutter-xs flex flex-col items-center gap-gutter-sm animate-pulse">
+          <div class="w-28 h-28 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+          <div class="w-24 h-4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+          <div class="w-14 h-3 rounded bg-light-surface-container dark:bg-dark-surface-container-high"></div>
+        </div>
+        <div class="p-gutter-xs flex flex-col items-center gap-gutter-sm animate-pulse">
+          <div class="w-28 h-28 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+          <div class="w-20 h-4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+          <div class="w-16 h-3 rounded bg-light-surface-container dark:bg-dark-surface-container-high"></div>
+        </div>
+        <div class="p-gutter-xs flex flex-col items-center gap-gutter-sm animate-pulse">
+          <div class="w-28 h-28 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+          <div class="w-16 h-4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+          <div class="w-12 h-3 rounded bg-light-surface-container dark:bg-dark-surface-container-high"></div>
+        </div>
+      </div>
+
+      <!-- 5. Error State -->
+      <div id="people-error" class="hidden flex-1 flex flex-col items-center justify-center text-center py-section">
+        <div class="rounded-lg border border-light-error/30 dark:border-dark-error/30 bg-light-error-container/40 dark:bg-dark-error-container/30 p-gutter-lg flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[28px] text-light-error dark:text-dark-error">error_outline</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Unable to load people</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Something went wrong while loading your people collections. Please try again.</p>
+          <button type="button" onclick="setPeopleState(&#39;populated&#39;, document.querySelector(&#39;.state-tab&#39;))" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]">refresh</span>
+            <span>Retry</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Fixed Bottom Mobile Navigation Bar -->
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-sidebar/95 dark:bg-dark-surface-sidebar/95 border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-5 items-center pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] px-1">
+      <a href="../mobile-photos/MobilePhotos.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant py-0.5">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">photo_library</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Photos</span>
+      </a>
+      <a href="MobilePeople.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-on-primary-container py-0.5">
+        <span class="px-3 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">group</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">People</span>
+      </a>
+      <a href="../mobile-albums/MobileAlbums.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant py-0.5">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">collections_bookmark</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Albums</span>
+      </a>
+      <a href="../mobile-favorites/MobileFavorites.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant py-0.5">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">favorite</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Favorites</span>
+      </a>
+      <button type="button" onclick="document.getElementById(&#39;more-sheet&#39;).showModal()" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant py-0.5">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">more_horiz</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Touch-Friendly Person Actions Bottom Sheet -->
+  <dialog id="person-action-sheet" class="m-0 mt-auto w-full max-w-none rounded-t-xl border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container p-gutter-md pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop:bg-dark-background/50">
+    <div class="w-10 h-1 rounded-full bg-light-outline-variant dark:bg-dark-outline mx-auto mb-gutter-md"></div>
+    <div class="flex items-center justify-between mb-gutter-sm px-gutter-sm">
+      <h2 id="action-sheet-person-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Person options</h2>
+      <button type="button" onclick="document.getElementById(&#39;person-action-sheet&#39;).close()" aria-label="Close" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-1">
+      <button type="button" onclick="openRenameFromSheet()" class="w-full flex items-center gap-gutter-md px-gutter-sm py-3 rounded-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high text-left">
+        <span class="material-symbols-outlined text-[20px]">edit</span>
+        <span data-design-text-token="body-lg" class="font-body text-body-lg">Edit name</span>
+      </button>
+      <button type="button" onclick="sheetToast(&#39;Select a photo from this person’s gallery to set as cover.&#39;)" class="w-full flex items-center gap-gutter-md px-gutter-sm py-3 rounded-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high text-left">
+        <span class="material-symbols-outlined text-[20px]">face</span>
+        <span data-design-text-token="body-lg" class="font-body text-body-lg">Change representative photo</span>
+      </button>
+      <button type="button" onclick="sheetToast(&#39;Select another person group to merge.&#39;)" class="w-full flex items-center gap-gutter-md px-gutter-sm py-3 rounded-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high text-left">
+        <span class="material-symbols-outlined text-[20px]">merge</span>
+        <span data-design-text-token="body-lg" class="font-body text-body-lg">Merge with another person</span>
+      </button>
+      <button type="button" onclick="removePersonFromSheet()" class="w-full flex items-center gap-gutter-md px-gutter-sm py-3 rounded-md text-light-error dark:text-dark-error hover:bg-light-error-container dark:hover:bg-dark-error-container text-left">
+        <span class="material-symbols-outlined text-[20px]">person_remove</span>
+        <span data-design-text-token="body-lg" class="font-body text-body-lg">Remove person group</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Mobile Edit Person's Name Bottom Sheet -->
+  <dialog id="rename-person-sheet" class="m-0 mt-auto w-full max-w-none rounded-t-xl border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container p-gutter-lg pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop:bg-dark-background/50">
+    <div class="w-10 h-1 rounded-full bg-light-outline-variant dark:bg-dark-outline mx-auto mb-gutter-md"></div>
+    <div class="flex items-center justify-between mb-gutter-md">
+      <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Edit person&#39;s name</h2>
+      <button type="button" onclick="document.getElementById(&#39;rename-person-sheet&#39;).close()" aria-label="Close" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <form onsubmit="savePersonName(event)" class="flex flex-col gap-gutter-md">
+      <input id="rename-person-input" type="text" required placeholder="Enter person&#39;s name" class="w-full px-gutter-md py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-body-lg text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;rename-person-sheet&#39;).close()" class="py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Cancel</button>
+        <button type="submit" class="py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- More Navigation Bottom Sheet -->
+  <dialog id="more-sheet" class="m-0 mt-auto w-full max-w-none rounded-t-xl border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container p-gutter-md pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop:bg-dark-background/50">
+    <div class="w-10 h-1 rounded-full bg-light-outline-variant dark:bg-dark-outline mx-auto mb-gutter-md"></div>
+    <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm mb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="w-9 h-9 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center font-label text-label-md shrink-0">S</span>
+        <div class="min-w-0">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">S HARI SHANKAR</p>
+          <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">harishankarism@gmail.com</p>
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;more-sheet&#39;).close()" aria-label="Close menu" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-1">
+      <a href="../mobile-trash/MobileTrash.html" class="flex items-center gap-gutter-md px-gutter-sm py-3 rounded-md text-light-on-surface dark:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant">delete</span>
+        <span data-design-text-token="body-lg" class="font-body text-body-lg">Trash</span>
+      </a>
+      <a href="../mobile-settings/MobileSettings.html" class="flex items-center gap-gutter-md px-gutter-sm py-3 rounded-md text-light-on-surface dark:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant">settings</span>
+        <span data-design-text-token="body-lg" class="font-body text-body-lg">Settings</span>
+      </a>
+      <a href="../login/Login.html" class="flex items-center gap-gutter-md px-gutter-sm py-3 rounded-md text-light-error dark:text-dark-error">
+        <span class="material-symbols-outlined text-[20px]">logout</span>
+        <span data-design-text-token="body-lg" class="font-body text-body-lg">Sign Out</span>
+      </a>
+    </nav>
+  </dialog>
+
+  <script>
+    let activePersonId = null;
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('cloudphotos_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+    }
+
+    function setPeopleState(state, btn) {
+      document.getElementById('people-populated').classList.toggle('hidden', state !== 'populated');
+      document.getElementById('people-empty').classList.toggle('hidden', state !== 'empty');
+      document.getElementById('people-scanning').classList.toggle('hidden', state !== 'scanning');
+      document.getElementById('people-loading').classList.toggle('hidden', state !== 'loading');
+      document.getElementById('people-error').classList.toggle('hidden', state !== 'error');
+
+      document.querySelectorAll('.state-tab').forEach(t => {
+        t.className = 'state-tab py-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors';
+      });
+      if (btn) {
+        btn.className = 'state-tab py-1 rounded bg-light-surface dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary shadow-sm font-label text-label-sm transition-colors';
+      }
+    }
+
+    function openPersonActionSheet(personId) {
+      activePersonId = personId;
+      const card = document.querySelector('[data-person-id="' + personId + '"]');
+      document.getElementById('action-sheet-person-name').textContent = card ? card.querySelector('.person-name').textContent.trim() : 'Person options';
+      document.getElementById('person-action-sheet').showModal();
+    }
+
+    function openRenameFromSheet() {
+      document.getElementById('person-action-sheet').close();
+      const card = document.querySelector('[data-person-id="' + activePersonId + '"]');
+      const input = document.getElementById('rename-person-input');
+      input.value = card ? card.querySelector('.person-name').textContent.trim() : '';
+      document.getElementById('rename-person-sheet').showModal();
+      setTimeout(() => { input.focus(); input.select(); }, 50);
+    }
+
+    function savePersonName(e) {
+      e.preventDefault();
+      const newName = document.getElementById('rename-person-input').value.trim();
+      if (!newName || !activePersonId) return;
+      const card = document.querySelector('[data-person-id="' + activePersonId + '"]');
+      if (card) card.querySelector('.person-name').textContent = newName;
+      try {
+        const stored = JSON.parse(localStorage.getItem('cloudphotos_people_names') || '{}');
+        stored[activePersonId] = newName;
+        localStorage.setItem('cloudphotos_people_names', JSON.stringify(stored));
+      } catch (_) {}
+      document.getElementById('rename-person-sheet').close();
+    }
+
+    function removePersonFromSheet() {
+      document.getElementById('person-action-sheet').close();
+      const card = document.querySelector('[data-person-id="' + activePersonId + '"]');
+      if (card) card.remove();
+      if (document.querySelectorAll('.person-card').length === 0) {
+        setPeopleState('empty', document.querySelectorAll('.state-tab')[1]);
+      }
+    }
+
+    function sheetToast() {
+      document.getElementById('person-action-sheet').close();
+    }
+
+    (function initMobilePeople() {
+      try {
+        const th = localStorage.getItem('cloudphotos_theme');
+        if (th) {
+          const isDark = th === 'dark';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+        }
+        const names = JSON.parse(localStorage.getItem('cloudphotos_people_names') || '{}');
+        Object.keys(names).forEach(id => {
+          const card = document.querySelector('[data-person-id="' + id + '"]');
+          if (card && names[id]) card.querySelector('.person-name').textContent = names[id];
+        });
+      } catch (_) {}
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,859 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photos — CLOUD PHOTOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-accent': '#5277D8',
+        'success': '#2E9D68',
+        'on-success': '#242424',
+        'warning': '#E5A13A',
+        'on-warning': '#1A1B21',
+        'light-primary': '#4268C5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#0D409F',
+        'light-secondary': '#515D83',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECF6',
+        'light-on-secondary-container': '#202124',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#202124',
+        'light-surface': '#FFFFFF',
+        'light-surface-sidebar': '#FAFAFC',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F1F3F6',
+        'light-surface-container-high': '#E8EAED',
+        'light-on-surface': '#202124',
+        'light-on-surface-variant': '#5F6368',
+        'light-outline': '#747684',
+        'light-outline-variant': '#E8EAED',
+        'light-error': '#C53935',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8C1D1A',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#253B73',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#B9C5F1',
+        'dark-on-secondary': '#222F52',
+        'dark-secondary-container': '#282A30',
+        'dark-on-secondary-container': '#E2E2EA',
+        'dark-background': '#121319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#121319',
+        'dark-surface-sidebar': '#1A1B21',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A30',
+        'dark-on-surface': '#E2E2EA',
+        'dark-on-surface-variant': '#9AA0A6',
+        'dark-outline': '#8E909E',
+        'dark-outline-variant': '#2F313A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes subtleAmbient {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(12px, -10px, 0); }
+    }
+    @keyframes waveFlow {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+    .animate-subtle-ambient { animation: subtleAmbient 22s ease-in-out infinite; }
+    .animate-wave-flow { animation: waveFlow 1.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-subtle-ambient, .animate-wave-flow { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subtle Ambient Background Light -->
+    <div aria-hidden="true" class="pointer-events-none fixed top-0 right-0 w-96 h-96 rounded-full bg-light-primary/5 dark:bg-dark-primary/5 blur-3xl animate-subtle-ambient"></div>
+
+    <!-- Left Navigation Sidebar (Icon + CLOUD PHOTOS only, no subtitle) -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-60 lg:shrink-0 flex-col justify-between bg-light-surface-sidebar dark:bg-dark-surface-sidebar border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-md min-h-[1024px] relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Logo (No subtitle) -->
+        <a href="PhotosDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" class="fill-light-primary dark:fill-dark-primary-container"></rect>
+            <path d="M9.5 21.5H22.2C24.02 21.5 25.5 20.02 25.5 18.2C25.5 16.53 24.25 15.16 22.63 14.95C22.1 11.86 19.41 9.5 16.17 9.5C12.83 9.5 10.07 12.01 9.67 15.25C7.87 15.56 6.5 17.13 6.5 19.02C6.5 20.39 7.84 21.5 9.5 21.5Z" class="fill-light-on-primary/15 dark:fill-dark-primary/20 stroke-light-on-primary dark:stroke-dark-on-primary-container" stroke-width="1.6" stroke-linejoin="round"></path>
+            <circle cx="16.2" cy="16.2" r="3.2" class="stroke-light-on-primary dark:stroke-dark-primary" stroke-width="1.6"></circle>
+            <path d="M16.2 13V14.4M18.9 14.6L17.7 15.3M18.9 17.8L17.7 17.1M16.2 19.4V18M13.5 17.8L14.7 17.1M13.5 14.6L14.7 15.3" class="stroke-light-on-primary dark:stroke-dark-primary" stroke-width="1.3" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight text-light-on-surface dark:text-dark-on-surface">CLOUD PHOTOS</span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="PhotosDashboard.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">photo_library</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Photos</span>
+          </a>
+          <a href="../albums/Albums.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">collections_bookmark</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Albums</span>
+          </a>
+          <a href="../favorites/Favorites.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">favorite</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Favorites</span>
+          </a>
+          <a href="../trash/Trash.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">delete</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Trash</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Controls: Theme Toggle & User Profile -->
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">dark_mode</span>
+            <span id="theme-label" data-design-text-token="label-md" class="font-label text-label-md">Dark theme</span>
+          </span>
+          <span class="w-8 h-4 rounded-full bg-light-outline-variant dark:bg-dark-primary relative inline-flex items-center px-0.5 transition-colors">
+            <span class="w-3 h-3 rounded-full bg-light-surface dark:bg-dark-on-primary transform dark:translate-x-4 transition-transform"></span>
+          </span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs rounded-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC76w1-UAXfIU7gGmuaThp98sT6a60VfuhmMFLUsY-7kAYFQHIqoPmDSbn6ArViia33tOTL0ml8NcPx5oEuwnuseMj8nAkPeJnJ6qXY33OYOpplWw0BT8G9ct9dGZRrnf6e7hrbnGB88PTRn-jzT6ATbNpLSeQrloyTFN8xxjNQ5Ix0xPMWr_wG5MHxV7Fm_DZvhdkDwFjlHsWaNtVo6ZkElGNNOjhSI8a2Pdovlo84dDbKXXiSNQ" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover shrink-0 border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Elena Rostova</p>
+            <p data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">elena.rostova@mail.com</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 relative z-10">
+      <!-- Top Sticky Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm lg:hidden">
+          <button type="button" aria-label="Open navigation menu" onclick="document.getElementById(&#39;mobile-drawer&#39;).showModal()" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">CLOUD PHOTOS</span>
+        </div>
+
+        <!-- Dynamic Search Bar (Filename, Month, Year, Date) -->
+        <form role="search" onsubmit="event.preventDefault(); window.location.href=&#39;../search/SearchResults.html?q=&#39; + encodeURIComponent(document.getElementById(&#39;header-search&#39;).value);" class="relative flex items-center flex-1 max-w-xl h-11 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-transparent focus-within:bg-light-surface dark:focus-within:bg-dark-surface-container-high focus-within:border-light-outline-variant dark:focus-within:border-dark-outline focus-within:shadow-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined pl-gutter-md pr-gutter-sm text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" aria-label="Search by filename, month, year, or date" placeholder="Search by filename, month, year, or date" oninput="toggleSearchClear(this.value)" class="w-full bg-transparent border-0 text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0 pr-gutter-md">
+          <button id="search-clear-btn" type="button" aria-label="Clear search" onclick="clearSearch()" class="hidden pr-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </form>
+
+        <!-- Right Header Actions: Upload + Account Menu -->
+        <div class="relative flex items-center gap-gutter-sm">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openUploadStage(1)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-brand-accent dark:hover:opacity-90 active:scale-[0.98] transition-all duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_upload</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg">Upload Photos &amp; Videos</span>
+          </button>
+
+          <button type="button" aria-label="Account menu" aria-haspopup="menu" onclick="document.getElementById(&#39;account-menu&#39;).classList.toggle(&#39;hidden&#39;)" class="flex items-center gap-gutter-sm p-1 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC76w1-UAXfIU7gGmuaThp98sT6a60VfuhmMFLUsY-7kAYFQHIqoPmDSbn6ArViia33tOTL0ml8NcPx5oEuwnuseMj8nAkPeJnJ6qXY33OYOpplWw0BT8G9ct9dGZRrnf6e7hrbnGB88PTRn-jzT6ATbNpLSeQrloyTFN8xxjNQ5Ix0xPMWr_wG5MHxV7Fm_DZvhdkDwFjlHsWaNtVo6ZkElGNNOjhSI8a2Pdovlo84dDbKXXiSNQ" alt="Account profile" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant">
+          </button>
+
+          <div id="account-menu" role="menu" class="hidden absolute right-0 top-12 w-64 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container shadow-lg py-gutter-sm z-30">
+            <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Elena Rostova</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">elena.rostova@mail.com</p>
+            </div>
+            <div class="py-gutter-xs">
+              <a href="../settings/Settings.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+                <span class="material-symbols-outlined text-[18px]">settings</span>
+                <span data-design-text-token="body-md">Settings</span>
+              </a>
+              <button type="button" role="menuitem" onclick="toggleTheme()" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+                <span class="material-symbols-outlined text-[18px]">contrast</span>
+                <span data-design-text-token="body-md">Switch theme</span>
+              </button>
+              <a href="../login/Login.html" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-body-md text-light-error dark:text-dark-error hover:bg-light-error-container dark:hover:bg-dark-error-container">
+                <span class="material-symbols-outlined text-[18px]">logout</span>
+                <span data-design-text-token="body-md">Log out</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Gallery Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Page Header + Dynamic Chronological Zoom Controls -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Photos</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Your personal photo and video collection.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Chronological Zoom Control: DAY | WEEK | MONTH | YEAR -->
+            <div role="group" aria-label="Chronological zoom" class="inline-flex items-center p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <button type="button" onclick="setTimeline(&#39;day&#39;, this)" class="timeline-btn px-gutter-md py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-label-md transition-colors">
+                <span data-design-text-token="label-md">Day</span>
+              </button>
+              <button type="button" onclick="setTimeline(&#39;week&#39;, this)" class="timeline-btn px-gutter-md py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface text-label-md transition-colors">
+                <span data-design-text-token="label-md">Week</span>
+              </button>
+              <button type="button" onclick="setTimeline(&#39;month&#39;, this)" class="timeline-btn px-gutter-md py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface text-label-md transition-colors">
+                <span data-design-text-token="label-md">Month</span>
+              </button>
+              <button type="button" onclick="setTimeline(&#39;year&#39;, this)" class="timeline-btn px-gutter-md py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface text-label-md transition-colors">
+                <span data-design-text-token="label-md">Year</span>
+              </button>
+            </div>
+
+            <!-- Compact Period Stepper -->
+            <div class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-gutter-sm py-1">
+              <button type="button" aria-label="Previous period" onclick="stepPeriod(-1)" class="w-6 h-6 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+              </button>
+              <span id="period-badge" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface px-1 tabular-nums">Dec 2026</span>
+              <button type="button" aria-label="Next period" onclick="stepPeriod(1)" class="w-6 h-6 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+              </button>
+            </div>
+
+            <!-- State Switcher (Populated / Loading / Empty) -->
+            <button type="button" onclick="cycleGalleryState()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px]">layers</span>
+              <span id="state-label" data-design-text-token="label-md" class="font-label text-label-md">Populated</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contextual Bulk Selection Toolbar -->
+        <div id="selection-toolbar" class="hidden sticky top-20 z-10 flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-primary-container dark:bg-dark-primary-container border border-light-primary/20 dark:border-dark-primary/30 shadow-md">
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" onclick="clearSelection()" aria-label="Cancel selection" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-primary-container dark:text-dark-on-primary-container hover:bg-light-surface/50 dark:hover:bg-dark-surface/40">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+            <span id="selection-count" data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums">0 selected</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="bulkDownload()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-primary-container dark:text-dark-on-primary-container hover:bg-light-surface/60 dark:hover:bg-dark-surface/40">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Download</span>
+            </button>
+            <button type="button" onclick="bulkFavorite()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-primary-container dark:text-dark-on-primary-container hover:bg-light-surface/60 dark:hover:bg-dark-surface/40">
+              <span class="material-symbols-outlined text-[18px]">favorite</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to Favorites</span>
+            </button>
+            <button type="button" onclick="bulkTrash()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-error dark:text-dark-error hover:bg-light-error-container dark:hover:bg-dark-error-container">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Move to Trash</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Populated Gallery View (Reorganizes columns, scale & grouping on Day/Week/Month/Year) -->
+        <div id="gallery-populated" class="flex flex-col gap-gutter-xl">
+          <!-- Section 1 -->
+          <section class="flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 pb-gutter-xs">
+              <h2 id="group-heading-1" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">December 2, 2026</h2>
+              <span id="group-count-1" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">5 items</span>
+            </div>
+
+            <div class="gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md transition-all duration-surface-enter">
+              <div class="group relative aspect-[4/3] rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+                <a href="../media-preview/MediaPreview.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsc3ckYV4WCiD5yTKY5GtrnNNYhAdKEThNn7C6Bb3ko7dcQDD1CgLdYESdRen_LmEWnmr3sCWDRkvRlxSV1UGNrt7Icv-TR1Prv30QU4FUuKZPI0_fqxJw321x5R9WGXwQDabxQ5YJ9m1I_rM6EZNJwVSbxPUc7BT5rBT5VjouuWB5rdIC-URn0lU0BfMfZ1OSE0UyhPph_GqVKCZnzZIFlnXnW_NOqN8ib1JY0j_SG7X_W18rp20PDKqlhFYi" alt="Alpine lake at golden hour" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]">
+                </a>
+                <div class="pointer-events-none absolute inset-0 bg-dark-background/0 group-hover:bg-dark-background/20 transition-colors duration-state-change"></div>
+                <button type="button" aria-label="Select IMG_2026_1202.jpg" onclick="toggleTileSelect(this.parentElement)" class="tile-check opacity-0 group-hover:opacity-100 absolute top-gutter-sm left-gutter-sm w-6 h-6 rounded-full border-2 border-light-surface bg-dark-background/40 flex items-center justify-center transition-opacity">
+                  <span class="material-symbols-outlined text-[15px] text-light-surface hidden">check</span>
+                </button>
+                <span class="material-symbols-outlined absolute top-gutter-sm right-gutter-sm text-[18px] text-light-surface drop-shadow" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+              </div>
+
+              <div class="group relative aspect-[4/3] rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+                <a href="../media-preview/MediaPreview.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVP2xa9urYQpzCs8hfiNrh39CPr2wf_Pn_cCZC9kO_jCJ1_8ntNcecNI-_92IIkOZ6_SEL2HuhN1Ux8Kh20LsR56HMOf_NfjCB6VOnTgviqFVSN0YI9nBtsR8uA_doDl3snXTUgKiFqNvP_cIOm3jiZ42sxcbhPY5PHDc9ZZ9lCVSK_y19lmcWKhrQ7xrV0tDrIQT--uC80AGCiy9KKfQ8yujKtWpPZiCMVOBMQWMiiFcLvL2NrDf_Kv_UYUVUog" alt="Ocean waves at sunset video" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]">
+                </a>
+                <div class="pointer-events-none absolute inset-0 bg-dark-background/10 group-hover:bg-dark-background/25 transition-colors duration-state-change"></div>
+                <button type="button" aria-label="Select beach_sunset.mp4" onclick="toggleTileSelect(this.parentElement)" class="tile-check opacity-0 group-hover:opacity-100 absolute top-gutter-sm left-gutter-sm w-6 h-6 rounded-full border-2 border-light-surface bg-dark-background/40 flex items-center justify-center transition-opacity">
+                  <span class="material-symbols-outlined text-[15px] text-light-surface hidden">check</span>
+                </button>
+                <div class="pointer-events-none absolute top-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-dark-background/75 text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">01:24</span>
+                </div>
+              </div>
+
+              <div class="group relative aspect-[4/3] rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+                <a href="../media-preview/MediaPreview.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMl-3JFYsQqOtphALyqVKrTVRP88n1EArRrDpros9-wffs5VLJwoX0lM1D2X8IDy8J5X4sosmC7I2FuN7-ZS_8Oy9tAddMp4_Lo-OIwLsZtpBEHAYUkHri7ApqNHWYmPSg6-UwmAiXh0EyPJ38b3YqLfB6MPFL3-Bkr1anp6bN-x0ll6jVBX-K68XQVwzBF7M_HoBxFkzScx6PINvULtlZLVr4oWtXUuYZo2zYx2CNuG8AokvUcsdhDsg" alt="Morning espresso by cafe window" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]">
+                </a>
+                <div class="pointer-events-none absolute inset-0 bg-dark-background/0 group-hover:bg-dark-background/20 transition-colors duration-state-change"></div>
+                <button type="button" aria-label="Select cafe_morning.jpg" onclick="toggleTileSelect(this.parentElement)" class="tile-check opacity-0 group-hover:opacity-100 absolute top-gutter-sm left-gutter-sm w-6 h-6 rounded-full border-2 border-light-surface bg-dark-background/40 flex items-center justify-center transition-opacity">
+                  <span class="material-symbols-outlined text-[15px] text-light-surface hidden">check</span>
+                </button>
+              </div>
+
+              <div class="group relative aspect-[4/3] rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+                <a href="../media-preview/MediaPreview.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSTdGgdNT-AFswjTcmIDK1SZScl5nuI-I4etQ4RV2HjnzsGIZrd_XSgf7ATsY3zryBcvazNpk-BcPbsZF-_s5L1rpQwOvX2XoIVdOwA-FE0g6PKnlt03VjhBfaj73P1LWmamYGX22P6rjr1CbSNMZt0NVSZFEv_MNnkccWiN8is1h5lfSNmNs-LPVD-QoiHUdbUoD0zibRtc7Vyqe19M1yrN2PmEplq7_-zDp-WF8SwcnSIAJ5EgppAFriIY4Ry1sf" alt="Golden retriever on morning grass" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]">
+                </a>
+                <div class="pointer-events-none absolute inset-0 bg-dark-background/0 group-hover:bg-dark-background/20 transition-colors duration-state-change"></div>
+                <button type="button" aria-label="Select park_walk.jpg" onclick="toggleTileSelect(this.parentElement)" class="tile-check opacity-0 group-hover:opacity-100 absolute top-gutter-sm left-gutter-sm w-6 h-6 rounded-full border-2 border-light-surface bg-dark-background/40 flex items-center justify-center transition-opacity">
+                  <span class="material-symbols-outlined text-[15px] text-light-surface hidden">check</span>
+                </button>
+              </div>
+
+              <div class="group relative aspect-[4/3] rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+                <a href="../media-preview/MediaPreview.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCC_ZZ4lzAHYiirGydKc-6FjxWOuvTTAEEb1sCaa3xt5_VTp2fgJovwvirv2B8oowHsOKxuSnBQtrtlmEQTP6qAjGByC1MJS6zJDXnH7DyljZ9xSR_m3-E7kK_SYQAKTMeOlvsz8zDhx3D1Ql1kPu1dlZvPf49hnaPd9YBkD3vKn3CTDVXizJLzWMjiGTvpL2W1WQLWPydS8wz1naSEX-O4zwGp4AFtHdZKm5CBuDp-SvLphAlK8D_W1rglFVwLPTg15d-dow" alt="Sunlit botanical greenhouse" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]">
+                </a>
+                <div class="pointer-events-none absolute inset-0 bg-dark-background/0 group-hover:bg-dark-background/20 transition-colors duration-state-change"></div>
+                <button type="button" aria-label="Select greenhouse.jpg" onclick="toggleTileSelect(this.parentElement)" class="tile-check opacity-0 group-hover:opacity-100 absolute top-gutter-sm left-gutter-sm w-6 h-6 rounded-full border-2 border-light-surface bg-dark-background/40 flex items-center justify-center transition-opacity">
+                  <span class="material-symbols-outlined text-[15px] text-light-surface hidden">check</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2 -->
+          <section class="flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 pb-gutter-xs">
+              <h2 id="group-heading-2" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">December 1, 2026</h2>
+              <span id="group-count-2" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3 items</span>
+            </div>
+
+            <div class="gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md transition-all duration-surface-enter">
+              <div class="group relative aspect-[4/3] rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+                <a href="../media-preview/MediaPreview.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPbme6J_gscKkmThTD6s4V5lHCMGLyCNLrqpxf7XeVe8VGPaJusYVMKHddEWH17vjps6aF46AG4AohaE6AVU2QyzfeHyOcu7obKTHo9QMVaBtfG8wDFAhWUXuJkBWHIMBCsi4FMhyPKKf5dpRmVkffVa5QBpcXdzfELWyzj9RrqnG0AkrtcUrGjyUCLes7GtMH4nWlVMiMMccO-_Nt2gG8U-FaDfq8Q9OiQnoYpNOJAGPhEoJJ5kyv-9N99w" alt="Red maple leaves in Kyoto" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]">
+                </a>
+                <div class="pointer-events-none absolute inset-0 bg-dark-background/0 group-hover:bg-dark-background/20 transition-colors duration-state-change"></div>
+                <button type="button" aria-label="Select kyoto_maple.jpg" onclick="toggleTileSelect(this.parentElement)" class="tile-check opacity-0 group-hover:opacity-100 absolute top-gutter-sm left-gutter-sm w-6 h-6 rounded-full border-2 border-light-surface bg-dark-background/40 flex items-center justify-center transition-opacity">
+                  <span class="material-symbols-outlined text-[15px] text-light-surface hidden">check</span>
+                </button>
+                <span class="material-symbols-outlined absolute top-gutter-sm right-gutter-sm text-[18px] text-light-surface drop-shadow" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+              </div>
+
+              <div class="group relative aspect-[4/3] rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+                <a href="../media-preview/MediaPreview.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVITFeKblRmr-Gemg2NYfBC0uZhS0acUPY0-ofIJdQsLVBLknjGQ0rc4-8W79tLLpbOtHusHgrcC00sgbZ-kMwXbOyp6-omaJayzP4o6TWR18_j72ywiSU17yh_At9wdOhE1mCR-GqxUW1Oo1oZdyS-WcPjgjPEMwLAxX7c5YhFk5_DJaENpefXQXubFA5uS-tjJLPv0Ta0vj81EGFIrwVh8Qo7xevhOAU318bG180n98ThwNBSH_mW-s3Aw" alt="Evening rain street video" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]">
+                </a>
+                <div class="pointer-events-none absolute inset-0 bg-dark-background/10 group-hover:bg-dark-background/25 transition-colors duration-state-change"></div>
+                <button type="button" aria-label="Select evening_rain.mp4" onclick="toggleTileSelect(this.parentElement)" class="tile-check opacity-0 group-hover:opacity-100 absolute top-gutter-sm left-gutter-sm w-6 h-6 rounded-full border-2 border-light-surface bg-dark-background/40 flex items-center justify-center transition-opacity">
+                  <span class="material-symbols-outlined text-[15px] text-light-surface hidden">check</span>
+                </button>
+                <div class="pointer-events-none absolute top-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-dark-background/75 text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">00:38</span>
+                </div>
+              </div>
+
+              <div class="group relative aspect-[4/3] rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+                <a href="../media-preview/MediaPreview.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsc3ckYV4WCiD5yTKY5GtrnNNYhAdKEThNn7C6Bb3ko7dcQDD1CgLdYESdRen_LmEWnmr3sCWDRkvRlxSV1UGNrt7Icv-TR1Prv30QU4FUuKZPI0_fqxJw321x5R9WGXwQDabxQ5YJ9m1I_rM6EZNJwVSbxPUc7BT5rBT5VjouuWB5rdIC-URn0lU0BfMfZ1OSE0UyhPph_GqVKCZnzZIFlnXnW_NOqN8ib1JY0j_SG7X_W18rp20PDKqlhFYi" alt="Mountain valley panorama" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-[1.03]">
+                </a>
+                <div class="pointer-events-none absolute inset-0 bg-dark-background/0 group-hover:bg-dark-background/20 transition-colors duration-state-change"></div>
+                <button type="button" aria-label="Select valley_view.jpg" onclick="toggleTileSelect(this.parentElement)" class="tile-check opacity-0 group-hover:opacity-100 absolute top-gutter-sm left-gutter-sm w-6 h-6 rounded-full border-2 border-light-surface bg-dark-background/40 flex items-center justify-center transition-opacity">
+                  <span class="material-symbols-outlined text-[15px] text-light-surface hidden">check</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <div id="gallery-loading" class="hidden flex flex-col gap-gutter-md">
+          <div class="h-7 w-44 rounded bg-light-surface-container dark:bg-dark-surface-container animate-pulse"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="aspect-[4/3] rounded bg-light-surface-container dark:bg-dark-surface-container animate-pulse"></div>
+            <div class="aspect-[4/3] rounded bg-light-surface-container dark:bg-dark-surface-container animate-pulse"></div>
+            <div class="aspect-[4/3] rounded bg-light-surface-container dark:bg-dark-surface-container animate-pulse"></div>
+          </div>
+        </div>
+
+        <!-- Empty Gallery State -->
+        <div id="gallery-empty" class="hidden flex-1 flex flex-col items-center justify-center text-center py-section gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-[32px]">add_photo_alternate</span>
+          </div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Your memories start here</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-sm text-pretty">Upload your first photos and videos to build your personal cloud library.</p>
+          <button type="button" onclick="openUploadStage(1)" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload Photos &amp; Videos</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 5-Stage Interactive Upload Dialog with Flowing Left-to-Right Luminous Wave Progress -->
+  <dialog id="upload-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="upload-dialog-title" class="w-full max-w-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container p-gutter-lg shadow-xl backdrop:bg-dark-background/50">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="upload-dialog-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Upload Photos &amp; Videos</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Drag and drop your files here, or browse your device.</p>
+      </div>
+      <button type="button" aria-label="Close upload dialog" onclick="document.getElementById(&#39;upload-dialog&#39;).close()" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </header>
+
+    <!-- Stage 1: Dropzone -->
+    <div id="upload-stage-1">
+      <div class="rounded-md border-2 border-dashed border-light-outline-variant dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-light-primary dark:hover:border-dark-primary p-gutter-xl flex flex-col items-center justify-center gap-gutter-sm text-center mb-gutter-md transition-colors">
+        <span class="material-symbols-outlined text-[40px] text-light-primary dark:text-dark-primary">cloud_upload</span>
+        <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Drag and drop your files here</p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Photos: JPG, JPEG, PNG, WEBP · Videos: MP4, MOV</p>
+        <div class="mt-gutter-xs flex flex-wrap items-center justify-center gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;upload-file-input&#39;).click()" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-brand-accent">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Select Files</span>
+          </button>
+          <button type="button" onclick="openUploadStage(2)" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Use sample queue</span>
+          </button>
+        </div>
+        <input id="upload-file-input" type="file" multiple accept="image/*,video/*" onchange="handleUploadFiles(event)" class="hidden">
+      </div>
+    </div>
+
+    <!-- Stage 2: Selected Files Review -->
+    <div id="upload-stage-2" class="hidden flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span id="upload-selected-count" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">2 selected items</span>
+        <button type="button" onclick="openUploadStage(1)" class="text-label-md text-light-primary dark:text-dark-primary hover:underline">Add more files</button>
+      </div>
+      <div id="upload-review-list" class="flex flex-col gap-gutter-sm">
+        <div class="upload-review-row flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsc3ckYV4WCiD5yTKY5GtrnNNYhAdKEThNn7C6Bb3ko7dcQDD1CgLdYESdRen_LmEWnmr3sCWDRkvRlxSV1UGNrt7Icv-TR1Prv30QU4FUuKZPI0_fqxJw321x5R9WGXwQDabxQ5YJ9m1I_rM6EZNJwVSbxPUc7BT5rBT5VjouuWB5rdIC-URn0lU0BfMfZ1OSE0UyhPph_GqVKCZnzZIFlnXnW_NOqN8ib1JY0j_SG7X_W18rp20PDKqlhFYi" alt class="w-11 h-11 rounded object-cover shrink-0">
+            <div class="min-w-0">
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface truncate">IMG_2026_1202.jpg</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Photo · 4.2 MB</p>
+            </div>
+          </div>
+          <button type="button" aria-label="Remove file" onclick="removeUploadReviewRow(this)" class="p-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <div class="upload-review-row flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVP2xa9urYQpzCs8hfiNrh39CPr2wf_Pn_cCZC9kO_jCJ1_8ntNcecNI-_92IIkOZ6_SEL2HuhN1Ux8Kh20LsR56HMOf_NfjCB6VOnTgviqFVSN0YI9nBtsR8uA_doDl3snXTUgKiFqNvP_cIOm3jiZ42sxcbhPY5PHDc9ZZ9lCVSK_y19lmcWKhrQ7xrV0tDrIQT--uC80AGCiy9KKfQ8yujKtWpPZiCMVOBMQWMiiFcLvL2NrDf_Kv_UYUVUog" alt class="w-11 h-11 rounded object-cover shrink-0">
+            <div class="min-w-0">
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface truncate">beach_sunset.mp4</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Video · 28.4 MB</p>
+            </div>
+          </div>
+          <button type="button" aria-label="Remove file" onclick="removeUploadReviewRow(this)" class="p-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;upload-dialog&#39;).close()" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button type="button" onclick="openUploadStage(3)" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Stage 3: Explicit Upload Confirmation -->
+    <div id="upload-stage-3" class="hidden flex flex-col gap-gutter-md">
+      <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Ready to upload?</h3>
+        <p id="upload-confirm-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">You have selected 3 items to upload to your private library.</p>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="openUploadStage(2)" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button type="button" onclick="openUploadStage(4)" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm Upload</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Stage 4: Animated Flowing Wave Progress + Overall Progress + Failure Retry -->
+    <div id="upload-stage-4" class="hidden flex flex-col gap-gutter-md">
+      <!-- Overall Progress -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Overall progress</span>
+          <span id="overall-progress-text" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">1 of 3 completed</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+          <div id="overall-progress-bar" class="h-full w-1/2 bg-light-primary dark:bg-dark-primary rounded-full transition-all duration-surface-enter"></div>
+        </div>
+      </div>
+
+      <!-- File 1: Completed -->
+      <div class="relative overflow-hidden flex items-center gap-gutter-sm p-gutter-sm rounded border border-success/40 bg-light-surface dark:bg-dark-surface-container-low">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsc3ckYV4WCiD5yTKY5GtrnNNYhAdKEThNn7C6Bb3ko7dcQDD1CgLdYESdRen_LmEWnmr3sCWDRkvRlxSV1UGNrt7Icv-TR1Prv30QU4FUuKZPI0_fqxJw321x5R9WGXwQDabxQ5YJ9m1I_rM6EZNJwVSbxPUc7BT5rBT5VjouuWB5rdIC-URn0lU0BfMfZ1OSE0UyhPph_GqVKCZnzZIFlnXnW_NOqN8ib1JY0j_SG7X_W18rp20PDKqlhFYi" alt class="w-12 h-12 rounded object-cover shrink-0">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface truncate">IMG_2026_1202.jpg</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">100%</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Completed · 4.2 MB</span>
+        </div>
+      </div>
+
+      <!-- File 2: Flowing Left-to-Right Luminous Wave Overlay (50% filled) -->
+      <div class="relative overflow-hidden flex items-center gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low">
+        <!-- Luminous Left-to-Right Progress Layer -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-light-primary/10 dark:bg-dark-primary/15 overflow-hidden">
+          <div class="w-1/2 h-full bg-light-primary/20 dark:bg-dark-primary/25 blur-sm animate-wave-flow"></div>
+        </div>
+        <div class="relative w-12 h-12 rounded overflow-hidden shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVP2xa9urYQpzCs8hfiNrh39CPr2wf_Pn_cCZC9kO_jCJ1_8ntNcecNI-_92IIkOZ6_SEL2HuhN1Ux8Kh20LsR56HMOf_NfjCB6VOnTgviqFVSN0YI9nBtsR8uA_doDl3snXTUgKiFqNvP_cIOm3jiZ42sxcbhPY5PHDc9ZZ9lCVSK_y19lmcWKhrQ7xrV0tDrIQT--uC80AGCiy9KKfQ8yujKtWpPZiCMVOBMQWMiiFcLvL2NrDf_Kv_UYUVUog" alt class="w-full h-full object-cover">
+          <div aria-hidden="true" class="absolute inset-y-0 left-0 w-1/2 bg-light-primary/35 dark:bg-dark-primary/35 border-r-2 border-light-surface"></div>
+        </div>
+        <div class="relative min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface truncate">beach_sunset.mp4</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">50%</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Uploading · 28.4 MB</span>
+        </div>
+      </div>
+
+      <!-- File 3: Failed with Working Retry Action -->
+      <div id="upload-failed-row" class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-light-error/40 dark:border-dark-error/40 bg-light-error-container/40 dark:bg-dark-error-container/40">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMl-3JFYsQqOtphALyqVKrTVRP88n1EArRrDpros9-wffs5VLJwoX0lM1D2X8IDy8J5X4sosmC7I2FuN7-ZS_8Oy9tAddMp4_Lo-OIwLsZtpBEHAYUkHri7ApqNHWYmPSg6-UwmAiXh0EyPJ38b3YqLfB6MPFL3-Bkr1anp6bN-x0ll6jVBX-K68XQVwzBF7M_HoBxFkzScx6PINvULtlZLVr4oWtXUuYZo2zYx2CNuG8AokvUcsdhDsg" alt class="w-12 h-12 rounded object-cover shrink-0 opacity-75">
+          <div class="min-w-0">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface truncate">cafe_morning.jpg</p>
+            <p id="upload-failed-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-error dark:text-dark-error">Upload failed · 2.9 MB</p>
+          </div>
+        </div>
+        <button id="upload-retry-btn" type="button" onclick="retryFailedUpload()" class="px-gutter-sm py-1 rounded border border-light-error/40 dark:border-dark-error/40 text-light-error dark:text-dark-error hover:bg-light-error-container dark:hover:bg-dark-error-container shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Retry</span>
+        </button>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" onclick="finishUpload()" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Return to Photos</span>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Unified Toast Notification -->
+  <div id="toast-banner" role="status" class="hidden fixed bottom-gutter-lg left-gutter-lg z-40 flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-on-surface dark:bg-dark-surface-container-high text-light-surface dark:text-dark-on-surface shadow-lg border border-light-outline-variant/20 dark:border-dark-outline-variant">
+    <span class="material-symbols-outlined text-[18px] text-success">check_circle</span>
+    <span id="toast-message" data-design-text-token="body-md" class="font-body text-body-md">Upload completed successfully.</span>
+    <button type="button" aria-label="Dismiss notification" onclick="document.getElementById(&#39;toast-banner&#39;).classList.add(&#39;hidden&#39;)" class="ml-gutter-sm opacity-75 hover:opacity-100">
+      <span class="material-symbols-outlined text-[16px]">close</span>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-drawer-title" class="m-0 h-full max-h-none w-72 bg-light-surface-sidebar dark:bg-dark-surface-sidebar border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-md backdrop:bg-dark-background/50">
+    <header class="flex items-center justify-between mb-gutter-lg">
+      <h2 id="mobile-drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">CLOUD PHOTOS</h2>
+      <button type="button" aria-label="Close navigation" onclick="document.getElementById(&#39;mobile-drawer&#39;).close()" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-gutter-xs">
+      <a href="PhotosDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+        <span class="material-symbols-outlined text-[20px]">photo_library</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Photos</span>
+      </a>
+      <a href="../albums/Albums.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">collections_bookmark</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Albums</span>
+      </a>
+      <a href="../favorites/Favorites.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">favorite</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Favorites</span>
+      </a>
+      <a href="../trash/Trash.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">delete</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Trash</span>
+      </a>
+      <a href="../settings/Settings.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">settings</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+      </a>
+    </nav>
+  </dialog>
+
+  <script data-stitch-original-script="6f8980f108ee7ece===../../images/photo_coastal_sunset.jpg">
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      document.getElementById('theme-label').textContent = isDark ? 'Light theme' : 'Dark theme';
+      localStorage.setItem('cloudphotos_theme', isDark ? 'dark' : 'light');
+    }
+
+    const periods = [
+      { badge: 'Dec 2026', h1: 'December 2, 2026', h2: 'December 1, 2026' },
+      { badge: 'Nov 2026', h1: 'November 28, 2026', h2: 'November 19, 2026' },
+      { badge: 'Oct 2026', h1: 'October 14, 2026', h2: 'October 3, 2026' }
+    ];
+    let periodIdx = 0;
+    function stepPeriod(delta) {
+      periodIdx = (periodIdx + delta + periods.length) % periods.length;
+      const p = periods[periodIdx];
+      document.getElementById('period-badge').textContent = p.badge;
+      document.getElementById('group-heading-1').textContent = p.h1;
+      document.getElementById('group-heading-2').textContent = p.h2;
+    }
+
+    function setTimeline(mode, btn) {
+      document.querySelectorAll('.timeline-btn').forEach(b => {
+        b.className = 'timeline-btn px-gutter-md py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface text-label-md transition-colors';
+      });
+      btn.className = 'timeline-btn px-gutter-md py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-label-md transition-colors';
+
+      const gridConfigs = {
+        day: 'gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md transition-all duration-surface-enter',
+        week: 'gallery-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-gutter-sm transition-all duration-surface-enter',
+        month: 'gallery-grid grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-gutter-xs transition-all duration-surface-enter',
+        year: 'gallery-grid grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-gutter-xs transition-all duration-surface-enter'
+      };
+      document.querySelectorAll('.gallery-grid').forEach(g => {
+        g.className = gridConfigs[mode];
+      });
+
+      const headings = {
+        day: ['December 2, 2026', 'December 1, 2026', 'Dec 2, 2026'],
+        week: ['December 1–7, 2026', 'November 24–30, 2026', 'Week 49'],
+        month: ['December 2026', 'November 2026', 'Dec 2026'],
+        year: ['2026', '2025', '2026']
+      };
+      document.getElementById('group-heading-1').textContent = headings[mode][0];
+      document.getElementById('group-heading-2').textContent = headings[mode][1];
+      document.getElementById('period-badge').textContent = headings[mode][2];
+    }
+
+    const states = ['populated', 'loading', 'empty'];
+    let stateIdx = 0;
+    function cycleGalleryState() {
+      stateIdx = (stateIdx + 1) % states.length;
+      const cur = states[stateIdx];
+      document.getElementById('gallery-populated').classList.toggle('hidden', cur !== 'populated');
+      document.getElementById('gallery-loading').classList.toggle('hidden', cur !== 'loading');
+      document.getElementById('gallery-empty').classList.toggle('hidden', cur !== 'empty');
+      document.getElementById('state-label').textContent = cur.charAt(0).toUpperCase() + cur.slice(1);
+    }
+
+    function openUploadStage(stage) {
+      const dlg = document.getElementById('upload-dialog');
+      if (!dlg.open) dlg.showModal();
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById('upload-stage-' + n).classList.toggle('hidden', n !== stage);
+      });
+    }
+
+    function handleUploadFiles(e) {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+      const list = document.getElementById('upload-review-list');
+      list.innerHTML = '';
+      files.forEach(file => {
+        const isVideo = file.type.startsWith('video/');
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(1) + ' MB';
+        const row = document.createElement('div');
+        row.className = 'upload-review-row flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant';
+        const previewSrc = isVideo ? 'https://lh3.googleusercontent.com/aida/ALJJyrCVP2xa9urYQpzCs8hfiNrh39CPr2wf_Pn_cCZC9kO_jCJ1_8ntNcecNI-_92IIkOZ6_SEL2HuhN1Ux8Kh20LsR56HMOf_NfjCB6VOnTgviqFVSN0YI9nBtsR8uA_doDl3snXTUgKiFqNvP_cIOm3jiZ42sxcbhPY5PHDc9ZZ9lCVSK_y19lmcWKhrQ7xrV0tDrIQT--uC80AGCiy9KKfQ8yujKtWpPZiCMVOBMQWMiiFcLvL2NrDf_Kv_UYUVUog' : URL.createObjectURL(file);
+        row.innerHTML = `<div class="flex items-center gap-gutter-sm min-w-0"><img src="${previewSrc}" alt="" class="w-11 h-11 rounded object-cover shrink-0"><div class="min-w-0"><p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface truncate"></p><p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${isVideo ? 'Video' : 'Photo'} &middot; ${sizeMb}</p></div></div><button type="button" aria-label="Remove file" onclick="removeUploadReviewRow(this)" class="p-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error"><span class="material-symbols-outlined text-[18px]">close</span></button>`;
+        row.querySelector('p').textContent = file.name;
+        list.appendChild(row);
+      });
+      updateUploadCounts();
+      openUploadStage(2);
+    }
+
+    function removeUploadReviewRow(btn) {
+      const row = btn.closest('.upload-review-row');
+      if (row) row.remove();
+      updateUploadCounts();
+    }
+
+    function updateUploadCounts() {
+      const count = document.querySelectorAll('.upload-review-row').length;
+      document.getElementById('upload-selected-count').textContent = `${count} selected ${count === 1 ? 'item' : 'items'}`;
+      document.getElementById('upload-confirm-text').textContent = `You have selected ${count} ${count === 1 ? 'item' : 'items'} to upload to your private library.`;
+    }
+
+    function retryFailedUpload() {
+      const row = document.getElementById('upload-failed-row');
+      const status = document.getElementById('upload-failed-status');
+      const btn = document.getElementById('upload-retry-btn');
+      btn.remove();
+      row.className = 'relative overflow-hidden flex items-center gap-gutter-sm p-gutter-sm rounded border border-success/40 bg-light-surface dark:bg-dark-surface-container-low';
+      status.className = 'font-label text-label-sm text-success';
+      status.textContent = 'Completed · 2.9 MB';
+      document.getElementById('overall-progress-text').textContent = '3 of 3 completed';
+      document.getElementById('overall-progress-bar').className = 'h-full w-full bg-success rounded-full transition-all duration-surface-enter';
+    }
+
+    function finishUpload() {
+      document.getElementById('upload-dialog').close();
+      showToast('Upload completed successfully.');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+    }
+
+    function toggleSearchClear(val) {
+      document.getElementById('search-clear-btn').classList.toggle('hidden', !val);
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('header-search');
+      input.value = '';
+      toggleSearchClear('');
+      input.focus();
+    }
+
+    let selectedCount = 0;
+    function toggleTileSelect(tile) {
+      const btn = tile.querySelector('.tile-check');
+      const icon = btn.querySelector('span');
+      const isSelected = tile.classList.toggle('ring-2');
+      tile.classList.toggle('ring-light-primary', isSelected);
+      tile.classList.toggle('dark:ring-dark-primary', isSelected);
+      btn.classList.toggle('opacity-100', isSelected);
+      btn.classList.toggle('bg-light-primary', isSelected);
+      btn.classList.toggle('border-light-primary', isSelected);
+      icon.classList.toggle('hidden', !isSelected);
+      selectedCount += isSelected ? 1 : -1;
+      document.getElementById('selection-toolbar').classList.toggle('hidden', selectedCount === 0);
+      document.getElementById('selection-count').textContent = selectedCount + ' selected';
+    }
+
+    function clearSelection() {
+      document.querySelectorAll('.ring-2').forEach(el => toggleTileSelect(el));
+    }
+
+    function bulkDownload() {
+      showToast(`Downloading ${selectedCount} selected ${selectedCount === 1 ? 'item' : 'items'}...`);
+      clearSelection();
+    }
+
+    function bulkFavorite() {
+      document.querySelectorAll('.ring-2').forEach(tile => {
+        if (!tile.querySelector('[data-fav-badge]')) {
+          const heart = document.createElement('span');
+          heart.setAttribute('data-fav-badge', '1');
+          heart.className = 'material-symbols-outlined absolute top-gutter-sm right-gutter-sm text-[18px] text-light-surface drop-shadow';
+          heart.style.fontVariationSettings = "'FILL' 1";
+          heart.textContent = 'favorite';
+          tile.appendChild(heart);
+        }
+      });
+      showToast('Added to Favorites.');
+      clearSelection();
+    }
+
+    function bulkTrash() {
+      const tiles = Array.from(document.querySelectorAll('.ring-2'));
+      tiles.forEach(tile => tile.remove());
+      selectedCount = 0;
+      document.getElementById('selection-toolbar').classList.add('hidden');
+      showToast(`${tiles.length} ${tiles.length === 1 ? 'item' : 'items'} moved to Trash.`);
+    }
+
+    (function syncProfile() {
+      const av = localStorage.getItem('cloudphotos_avatar');
+      const nm = localStorage.getItem('cloudphotos_name');
+      const th = localStorage.getItem('cloudphotos_theme');
+      if (av) document.querySelectorAll('img[alt="Elena Rostova"], img[alt="Account profile"]').forEach(img => img.src = av);
+      if (nm) document.querySelectorAll('aside p.truncate, #account-menu p.font-title').forEach((p, i) => { if (i === 0 || p.closest('#account-menu')) p.textContent = nm; });
+      if (th) document.documentElement.classList.toggle('dark', th === 'dark');
+    })();
+  </script>
+
+
+</body></html>

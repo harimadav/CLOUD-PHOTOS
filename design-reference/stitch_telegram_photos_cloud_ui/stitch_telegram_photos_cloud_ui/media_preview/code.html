@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Preview — CLOUD PHOTOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-accent': '#5277D8',
+        'success': '#2E9D68',
+        'on-success': '#242424',
+        'warning': '#E5A13A',
+        'on-warning': '#1A1B21',
+        'light-primary': '#4268C5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#0D409F',
+        'light-secondary': '#515D83',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECF6',
+        'light-on-secondary-container': '#202124',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#202124',
+        'light-surface': '#FFFFFF',
+        'light-surface-sidebar': '#FAFAFC',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F1F3F6',
+        'light-surface-container-high': '#E8EAED',
+        'light-on-surface': '#202124',
+        'light-on-surface-variant': '#5F6368',
+        'light-outline': '#747684',
+        'light-outline-variant': '#E8EAED',
+        'light-error': '#C53935',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8C1D1A',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#253B73',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#B9C5F1',
+        'dark-on-secondary': '#222F52',
+        'dark-secondary-container': '#282A30',
+        'dark-on-secondary-container': '#E2E2EA',
+        'dark-background': '#121319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#121319',
+        'dark-surface-sidebar': '#1A1B21',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A30',
+        'dark-on-surface': '#E2E2EA',
+        'dark-on-surface-variant': '#9AA0A6',
+        'dark-outline': '#8E909E',
+        'dark-outline-variant': '#2F313A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased transition-colors duration-surface-enter">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Full-Screen Media Lightbox Stage (Supports Light & Dark Viewer Modes) -->
+    <div class="flex-1 flex flex-col min-h-[1024px] bg-light-surface-container-low dark:bg-dark-background transition-colors duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Top Preview Toolbar -->
+      <header class="h-16 px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/95 dark:bg-dark-surface/95">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../photos-dashboard/PhotosDashboard.html" aria-label="Close media preview" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[22px]">close</span>
+          </a>
+          <span id="preview-filename" data-design-text-token="mono-sm" class="hidden sm:inline font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface truncate">IMG_2026_1202.jpg</span>
+        </div>
+
+        <!-- Photo / Video Mode & Viewer Theme Switcher -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <button id="btn-photo-mode" type="button" onclick="setMediaMode(&#39;photo&#39;)" class="px-gutter-sm py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container text-label-md transition-colors">
+              <span data-design-text-token="label-md">Photo</span>
+            </button>
+            <button id="btn-video-mode" type="button" onclick="setMediaMode(&#39;video&#39;)" class="px-gutter-sm py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md transition-colors">
+              <span data-design-text-token="label-md">Video</span>
+            </button>
+          </div>
+
+          <!-- Viewer Theme Selector: Light | Dark -->
+          <div role="group" aria-label="Viewer theme" class="hidden md:flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <button id="vtheme-light" type="button" onclick="setViewerTheme(&#39;light&#39;)" class="px-gutter-sm py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md transition-colors">
+              <span data-design-text-token="label-md">Light</span>
+            </button>
+            <button id="vtheme-dark" type="button" onclick="setViewerTheme(&#39;dark&#39;)" class="px-gutter-sm py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-label-md transition-colors">
+              <span data-design-text-token="label-md">Dark</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contextual Actions -->
+        <div class="relative flex items-center gap-gutter-xs shrink-0">
+          <div id="zoom-controls" class="hidden sm:flex items-center gap-gutter-xs mr-gutter-xs pr-gutter-xs border-r border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" aria-label="Zoom out" onclick="adjustZoom(-0.25)" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">zoom_out</span>
+            </button>
+            <span id="zoom-readout" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums w-10 text-center">100%</span>
+            <button type="button" aria-label="Zoom in" onclick="adjustZoom(0.25)" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">zoom_in</span>
+            </button>
+            <button type="button" aria-label="Reset zoom" onclick="resetZoom()" class="px-gutter-sm py-1 rounded-full text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+              <span data-design-text-token="label-md">Fit</span>
+            </button>
+          </div>
+
+          <button id="fav-btn" type="button" aria-label="Toggle favorite" onclick="toggleFav()" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors">
+            <span id="fav-icon" class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          </button>
+          <button type="button" aria-label="Download original" onclick="triggerDownload()" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]">download</span>
+          </button>
+          <button type="button" aria-label="Toggle details panel" onclick="document.getElementById(&#39;details-panel&#39;).classList.toggle(&#39;hidden&#39;)" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]">info</span>
+          </button>
+          <button type="button" aria-label="More options" onclick="document.getElementById(&#39;more-menu&#39;).classList.toggle(&#39;hidden&#39;)" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]">more_vert</span>
+          </button>
+
+          <!-- More Options Menu -->
+          <div id="more-menu" role="menu" class="hidden absolute right-0 top-12 w-48 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container shadow-xl py-gutter-xs z-30">
+            <button type="button" role="menuitem" onclick="triggerDownload(); document.getElementById(&#39;more-menu&#39;).classList.add(&#39;hidden&#39;);" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span data-design-text-token="body-md">Download original</span>
+            </button>
+            <button type="button" role="menuitem" onclick="moveCurrentToTrash()" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-body-md text-light-error dark:text-dark-error hover:bg-light-error-container dark:hover:bg-dark-error-container">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+              <span data-design-text-token="body-md">Move to Trash</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Centered Media Canvas with Prev/Next Navigation -->
+      <main class="relative flex-1 flex items-center justify-center overflow-hidden p-gutter-md lg:p-gutter-lg">
+        <button type="button" aria-label="Previous item" onclick="stepPhoto(-1)" class="absolute left-gutter-md z-10 w-11 h-11 rounded-full bg-light-surface/90 dark:bg-dark-surface-container/85 border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high flex items-center justify-center shadow-sm transition-colors">
+          <span class="material-symbols-outlined text-[22px]">chevron_left</span>
+        </button>
+
+        <!-- Photo View -->
+        <div id="photo-stage" class="w-full h-full flex items-center justify-center overflow-hidden">
+          <img id="preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCsc3ckYV4WCiD5yTKY5GtrnNNYhAdKEThNn7C6Bb3ko7dcQDD1CgLdYESdRen_LmEWnmr3sCWDRkvRlxSV1UGNrt7Icv-TR1Prv30QU4FUuKZPI0_fqxJw321x5R9WGXwQDabxQ5YJ9m1I_rM6EZNJwVSbxPUc7BT5rBT5VjouuWB5rdIC-URn0lU0BfMfZ1OSE0UyhPph_GqVKCZnzZIFlnXnW_NOqN8ib1JY0j_SG7X_W18rp20PDKqlhFYi" alt="Alpine lake at golden hour" class="max-h-[798px] max-w-full w-auto rounded object-contain shadow-2xl transition-transform duration-surface-enter" data-stitch-vh="max-h-[798px]===max-h-[78vh]">
+        </div>
+
+        <!-- Video Player View -->
+        <div id="video-stage" class="hidden max-w-4xl w-full flex flex-col rounded-md overflow-hidden bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl">
+          <div class="relative aspect-video bg-dark-surface-container flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVP2xa9urYQpzCs8hfiNrh39CPr2wf_Pn_cCZC9kO_jCJ1_8ntNcecNI-_92IIkOZ6_SEL2HuhN1Ux8Kh20LsR56HMOf_NfjCB6VOnTgviqFVSN0YI9nBtsR8uA_doDl3snXTUgKiFqNvP_cIOm3jiZ42sxcbhPY5PHDc9ZZ9lCVSK_y19lmcWKhrQ7xrV0tDrIQT--uC80AGCiy9KKfQ8yujKtWpPZiCMVOBMQWMiiFcLvL2NrDf_Kv_UYUVUog" alt="Beach sunset video frame" class="w-full h-full object-cover opacity-90">
+            <button id="video-center-play" type="button" aria-label="Play video" onclick="togglePlay()" class="absolute w-16 h-16 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center shadow-lg hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+            </button>
+          </div>
+          <div class="px-gutter-md py-gutter-sm bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <div onclick="scrubVideo(event, this)" class="w-full h-2 rounded-full bg-dark-surface-container-high overflow-hidden cursor-pointer">
+              <div id="video-progress-bar" class="w-1/3 h-full bg-dark-primary rounded-full transition-all"></div>
+            </div>
+            <div class="flex items-center justify-between text-dark-on-surface">
+              <div class="flex items-center gap-gutter-md">
+                <button id="video-bar-play" type="button" aria-label="Play or pause" onclick="togglePlay()" class="hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </button>
+                <span id="video-time" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">00:28 / 01:24</span>
+                <button type="button" aria-label="Volume" onclick="toggleMute(this)" class="hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[20px]">volume_up</span>
+                </button>
+              </div>
+              <button type="button" aria-label="Fullscreen" onclick="toggleVideoFullscreen()" class="hover:text-dark-primary">
+                <span class="material-symbols-outlined text-[20px]">fullscreen</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" aria-label="Next item" onclick="stepPhoto(1)" class="absolute right-gutter-md z-10 w-11 h-11 rounded-full bg-light-surface/90 dark:bg-dark-surface-container/85 border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high flex items-center justify-center shadow-sm transition-colors">
+          <span class="material-symbols-outlined text-[22px]">chevron_right</span>
+        </button>
+      </main>
+    </div>
+
+    <!-- Collapsible Media Information Panel -->
+    <aside id="details-panel" aria-label="Media information" class="w-full lg:w-80 shrink-0 bg-light-surface-sidebar dark:bg-dark-surface-sidebar border-t lg:border-t-0 lg:border-l border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Details</h2>
+        <button type="button" aria-label="Close details" onclick="document.getElementById(&#39;details-panel&#39;).classList.add(&#39;hidden&#39;)" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <dl class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">File name</dt>
+          <dd id="meta-filename" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface break-all">IMG_2026_1202.jpg</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Media category</dt>
+          <dd id="meta-category" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Photo</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">File type</dt>
+          <dd id="meta-type" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">image/jpeg</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">File size</dt>
+          <dd id="meta-size" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">4.2 MB</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Upload date</dt>
+          <dd id="meta-date" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">December 2, 2026</dd>
+        </div>
+      </dl>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <button type="button" onclick="triggerDownload()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[18px]">download</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Download original</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Preview Toast -->
+  <div id="preview-toast" role="status" class="hidden fixed bottom-gutter-lg left-gutter-lg z-40 flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-on-surface dark:bg-dark-surface-container-high text-light-surface dark:text-dark-on-surface shadow-lg">
+    <span class="material-symbols-outlined text-[18px] text-success">check_circle</span>
+    <span id="preview-toast-msg" data-design-text-token="body-md" class="font-body text-body-md">Done</span>
+  </div>
+
+  <script data-stitch-original-script="fc3a726000f56459===../../images/photo_mountain_lake.jpg|||67d50b5d8c8135a8===../../images/photo_kyoto_autumn.jpg|||d66e08d692090c40===../../images/photo_city_cafe.jpg|||8c9b18e0652c2d33===../../images/photo_botanical_greenhouse.jpg">
+    const photos = [
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCsc3ckYV4WCiD5yTKY5GtrnNNYhAdKEThNn7C6Bb3ko7dcQDD1CgLdYESdRen_LmEWnmr3sCWDRkvRlxSV1UGNrt7Icv-TR1Prv30QU4FUuKZPI0_fqxJw321x5R9WGXwQDabxQ5YJ9m1I_rM6EZNJwVSbxPUc7BT5rBT5VjouuWB5rdIC-URn0lU0BfMfZ1OSE0UyhPph_GqVKCZnzZIFlnXnW_NOqN8ib1JY0j_SG7X_W18rp20PDKqlhFYi', name: 'IMG_2026_1202.jpg', size: '4.2 MB', date: 'December 2, 2026' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCPbme6J_gscKkmThTD6s4V5lHCMGLyCNLrqpxf7XeVe8VGPaJusYVMKHddEWH17vjps6aF46AG4AohaE6AVU2QyzfeHyOcu7obKTHo9QMVaBtfG8wDFAhWUXuJkBWHIMBCsi4FMhyPKKf5dpRmVkffVa5QBpcXdzfELWyzj9RrqnG0AkrtcUrGjyUCLes7GtMH4nWlVMiMMccO-_Nt2gG8U-FaDfq8Q9OiQnoYpNOJAGPhEoJJ5kyv-9N99w', name: 'kyoto_maple.jpg', size: '3.8 MB', date: 'December 1, 2026' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBMl-3JFYsQqOtphALyqVKrTVRP88n1EArRrDpros9-wffs5VLJwoX0lM1D2X8IDy8J5X4sosmC7I2FuN7-ZS_8Oy9tAddMp4_Lo-OIwLsZtpBEHAYUkHri7ApqNHWYmPSg6-UwmAiXh0EyPJ38b3YqLfB6MPFL3-Bkr1anp6bN-x0ll6jVBX-K68XQVwzBF7M_HoBxFkzScx6PINvULtlZLVr4oWtXUuYZo2zYx2CNuG8AokvUcsdhDsg', name: 'cafe_morning.jpg', size: '2.9 MB', date: 'December 2, 2026' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCC_ZZ4lzAHYiirGydKc-6FjxWOuvTTAEEb1sCaa3xt5_VTp2fgJovwvirv2B8oowHsOKxuSnBQtrtlmEQTP6qAjGByC1MJS6zJDXnH7DyljZ9xSR_m3-E7kK_SYQAKTMeOlvsz8zDhx3D1Ql1kPu1dlZvPf49hnaPd9YBkD3vKn3CTDVXizJLzWMjiGTvpL2W1WQLWPydS8wz1naSEX-O4zwGp4AFtHdZKm5CBuDp-SvLphAlK8D_W1rglFVwLPTg15d-dow', name: 'greenhouse.jpg', size: '5.1 MB', date: 'December 2, 2026' }
+    ];
+    let photoIdx = 0;
+    let zoom = 1;
+
+    function setViewerTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('vtheme-light').className = isDark
+        ? 'px-gutter-sm py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md transition-colors'
+        : 'px-gutter-sm py-1 rounded-full bg-light-primary text-light-on-primary text-label-md transition-colors';
+      document.getElementById('vtheme-dark').className = isDark
+        ? 'px-gutter-sm py-1 rounded-full bg-dark-primary text-dark-on-primary text-label-md transition-colors'
+        : 'px-gutter-sm py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md transition-colors';
+    }
+
+    function stepPhoto(delta) {
+      photoIdx = (photoIdx + delta + photos.length) % photos.length;
+      const item = photos[photoIdx];
+      document.getElementById('preview-img').src = item.src;
+      document.getElementById('preview-filename').textContent = item.name;
+      document.getElementById('meta-filename').textContent = item.name;
+      document.getElementById('meta-size').textContent = item.size;
+      document.getElementById('meta-date').textContent = item.date;
+      resetZoom();
+    }
+
+    function adjustZoom(delta) {
+      zoom = Math.min(2.5, Math.max(0.5, zoom + delta));
+      document.getElementById('preview-img').style.transform = `scale(${zoom})`;
+      document.getElementById('zoom-readout').textContent = Math.round(zoom * 100) + '%';
+    }
+
+    function resetZoom() {
+      zoom = 1;
+      document.getElementById('preview-img').style.transform = 'scale(1)';
+      document.getElementById('zoom-readout').textContent = '100%';
+    }
+
+    function setMediaMode(mode) {
+      const isVideo = mode === 'video';
+      document.getElementById('photo-stage').classList.toggle('hidden', isVideo);
+      document.getElementById('video-stage').classList.toggle('hidden', !isVideo);
+      document.getElementById('zoom-controls').classList.toggle('sm:flex', !isVideo);
+      document.getElementById('zoom-controls').classList.toggle('hidden', isVideo);
+      document.getElementById('btn-photo-mode').className = isVideo
+        ? 'px-gutter-sm py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md transition-colors'
+        : 'px-gutter-sm py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container text-label-md transition-colors';
+      document.getElementById('btn-video-mode').className = isVideo
+        ? 'px-gutter-sm py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container text-label-md transition-colors'
+        : 'px-gutter-sm py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md transition-colors';
+
+      document.getElementById('preview-filename').textContent = isVideo ? 'beach_sunset.mp4' : photos[photoIdx].name;
+      document.getElementById('meta-filename').textContent = isVideo ? 'beach_sunset.mp4' : photos[photoIdx].name;
+      document.getElementById('meta-category').textContent = isVideo ? 'Video' : 'Photo';
+      document.getElementById('meta-type').textContent = isVideo ? 'video/mp4' : 'image/jpeg';
+      document.getElementById('meta-size').textContent = isVideo ? '28.4 MB' : photos[photoIdx].size;
+    }
+
+    function toggleFav() {
+      const icon = document.getElementById('fav-icon');
+      const filled = icon.style.fontVariationSettings.includes('1');
+      icon.style.fontVariationSettings = filled ? "'FILL' 0" : "'FILL' 1";
+      icon.classList.toggle('text-light-primary', !filled);
+      icon.classList.toggle('dark:text-dark-primary', !filled);
+    }
+
+    let isPlaying = false;
+    let videoSeconds = 28;
+    let videoTimer = null;
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const iconName = isPlaying ? 'pause' : 'play_arrow';
+      document.querySelector('#video-center-play span').textContent = iconName;
+      document.querySelector('#video-bar-play span').textContent = iconName;
+      document.getElementById('video-center-play').classList.toggle('opacity-0', isPlaying);
+      clearInterval(videoTimer);
+      if (isPlaying) {
+        videoTimer = setInterval(() => {
+          videoSeconds = videoSeconds >= 84 ? 0 : videoSeconds + 1;
+          updateVideoUI();
+        }, 1000);
+      }
+    }
+
+    function updateVideoUI() {
+      const pct = Math.round((videoSeconds / 84) * 100);
+      document.getElementById('video-progress-bar').style.width = pct + '%';
+      const mins = String(Math.floor(videoSeconds / 60)).padStart(2, '0');
+      const secs = String(videoSeconds % 60).padStart(2, '0');
+      document.getElementById('video-time').textContent = `${mins}:${secs} / 01:24`;
+    }
+
+    function scrubVideo(e, bar) {
+      const rect = bar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      videoSeconds = Math.round(ratio * 84);
+      updateVideoUI();
+    }
+
+    function toggleMute(btn) {
+      const icon = btn.querySelector('span');
+      icon.textContent = icon.textContent === 'volume_up' ? 'volume_off' : 'volume_up';
+    }
+
+    function toggleVideoFullscreen() {
+      const stage = document.getElementById('video-stage');
+      if (!document.fullscreenElement && stage.requestFullscreen) {
+        stage.requestFullscreen().catch(() => {});
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function triggerDownload() {
+      const name = document.getElementById('meta-filename').textContent;
+      showPreviewToast(`Downloading ${name}...`);
+    }
+
+    function moveCurrentToTrash() {
+      document.getElementById('more-menu').classList.add('hidden');
+      const name = document.getElementById('meta-filename').textContent;
+      showPreviewToast(`${name} moved to Trash`);
+    }
+
+    let previewToastTimer;
+    function showPreviewToast(msg) {
+      const t = document.getElementById('preview-toast');
+      document.getElementById('preview-toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(previewToastTimer);
+      previewToastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') stepPhoto(-1);
+      if (e.key === 'ArrowRight') stepPhoto(1);
+    });
+  </script>
+
+
+</body></html>

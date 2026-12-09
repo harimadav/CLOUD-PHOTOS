@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Photo Viewer (Mobile) — CLOUD PHOTOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-accent': '#5277D8',
+        'success': '#2E9D68',
+        'on-success': '#242424',
+        'warning': '#E5A13A',
+        'on-warning': '#1A1B21',
+        'light-primary': '#4268C5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#0D409F',
+        'light-secondary': '#515D83',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECF6',
+        'light-on-secondary-container': '#202124',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#202124',
+        'light-surface': '#FFFFFF',
+        'light-surface-sidebar': '#FAFAFC',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F1F3F6',
+        'light-surface-container-high': '#E8EAED',
+        'light-on-surface': '#202124',
+        'light-on-surface-variant': '#5F6368',
+        'light-outline': '#747684',
+        'light-outline-variant': '#E8EAED',
+        'light-error': '#C53935',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8C1D1A',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#253B73',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#B9C5F1',
+        'dark-on-secondary': '#222F52',
+        'dark-secondary-container': '#282A30',
+        'dark-on-secondary-container': '#E2E2EA',
+        'dark-background': '#121319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#121319',
+        'dark-surface-sidebar': '#1A1B21',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A30',
+        'dark-on-surface': '#E2E2EA',
+        'dark-on-surface-variant': '#9AA0A6',
+        'dark-outline': '#8E909E',
+        'dark-outline-variant': '#2F313A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col justify-between bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Viewer Bar -->
+    <header class="h-14 px-gutter-sm pt-[env(safe-area-inset-top)] flex items-center justify-between gap-gutter-sm bg-dark-surface/90 border-b border-dark-outline-variant">
+      <a href="../mobile-photos/MobilePhotos.html" aria-label="Close photo viewer" class="w-10 h-10 rounded-full flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-[22px]">close</span>
+      </a>
+      <div class="min-w-0 text-center">
+        <p id="viewer-date" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface truncate">4 December 2026</p>
+        <p id="viewer-filename" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant truncate">IMG_2026_1204.jpg</p>
+      </div>
+      <button type="button" onclick="showViewerToast(&#39;Original file ready for download&#39;)" aria-label="Download original photo" class="w-10 h-10 rounded-full flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-[20px]">download</span>
+      </button>
+    </header>
+
+    <!-- Full-Screen Media Stage -->
+    <main class="flex-1 relative flex items-center justify-center px-gutter-sm py-gutter-md">
+      <img id="viewer-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBJKy7wePj_qhERpXnjd6caa_SJ9eih0pH7B1VnjhLbfym9ozVg220AVcu1ZjD5IPp1vQ1o5ygUOwWBCZrQ4ZgleKQKkXgSapvqbRqQo6QdRFxKdGBYchTmW_sPT6z4GqwrKDY8IFgn9z9L6AzkWeBb1NGptczDLIRirvs48fjN9DBuA6MqP5HaMahh1uQp-GuWyVLmg34f6-Hfxe_qSlwJwk8EMiDfOkNUR2diKn-6iLiouYkKdgcJqKTVwerd" alt="Alpine lake at golden hour" class="max-h-[618px] w-full object-contain rounded" data-stitch-vh="max-h-[618px]===max-h-[70vh]">
+
+      <button type="button" onclick="stepPhoto(-1)" aria-label="Previous photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-background/70 text-dark-on-surface flex items-center justify-center border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[22px]">chevron_left</span>
+      </button>
+      <button type="button" onclick="stepPhoto(1)" aria-label="Next photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-background/70 text-dark-on-surface flex items-center justify-center border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[22px]">chevron_right</span>
+      </button>
+    </main>
+
+    <!-- Bottom Touch Action Bar -->
+    <footer class="bg-dark-surface/90 border-t border-dark-outline-variant px-gutter-md pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-4 items-center">
+      <button type="button" onclick="toggleFav(this)" class="flex flex-col items-center gap-0.5 py-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">favorite</span>
+        <span class="font-label text-label-sm">Favorite</span>
+      </button>
+      <button type="button" onclick="showViewerToast(&#39;Downloading original quality&#39;)" class="flex flex-col items-center gap-0.5 py-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">download</span>
+        <span class="font-label text-label-sm">Download</span>
+      </button>
+      <button type="button" onclick="showViewerToast(&#39;Add to album&#39;)" class="flex flex-col items-center gap-0.5 py-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">add_to_photos</span>
+        <span class="font-label text-label-sm">Album</span>
+      </button>
+      <button type="button" onclick="showViewerToast(&#39;Moved to Trash&#39;)" class="flex flex-col items-center gap-0.5 py-1 text-dark-error">
+        <span class="material-symbols-outlined text-[22px]">delete</span>
+        <span class="font-label text-label-sm">Trash</span>
+      </button>
+    </footer>
+  </div>
+
+  <div id="viewer-toast" role="status" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 rounded-full bg-dark-surface-container-high text-dark-on-surface px-gutter-md py-gutter-xs shadow-lg font-body text-body-md whitespace-nowrap"></div>
+
+  <script data-stitch-original-script="4c0167420d4c1424===../../images/photo_mountain_lake.jpg|||f23ccdb9e83fe072===../../images/person_hari.jpg|||e9b357453e897302===../../images/person_group_park.jpg|||0c174e2884d4bdbf===../../images/photo_kyoto_autumn.jpg">
+    const slides = [
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBJKy7wePj_qhERpXnjd6caa_SJ9eih0pH7B1VnjhLbfym9ozVg220AVcu1ZjD5IPp1vQ1o5ygUOwWBCZrQ4ZgleKQKkXgSapvqbRqQo6QdRFxKdGBYchTmW_sPT6z4GqwrKDY8IFgn9z9L6AzkWeBb1NGptczDLIRirvs48fjN9DBuA6MqP5HaMahh1uQp-GuWyVLmg34f6-Hfxe_qSlwJwk8EMiDfOkNUR2diKn-6iLiouYkKdgcJqKTVwerd', name: 'IMG_2026_1204.jpg', date: '4 December 2026' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBCc2NTjIO4d5RZnC95LJrDw_MyfKzTFSnfsLsZJKaB0Q_GK9mueKM4jAQyCMTsQaM06pXrlNkGgEe1lA6zde8H_7cTihW1xAi-kiyggiM9imzS-0HiH8-7CDcwD--oeMSOGzDm54XQNyBWHipZMaXwpLXbHj6CDBQ1lxcfEAikwlwDvb0fuZQBfJCB333vz8_S-HsvBwcbZctZjAMjfQJ4f3kAebHSoKlKOmtUbVEzInTlYiE', name: 'hari_portrait.jpg', date: '3 December 2026' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCYQUUh6nw_vtFE-6K6ps7bu4MA44UqbOVWnwoklTx_rwfWObHHfuZDnR-a3AynfXIcH-ytU-rew79V5Th_ryEJWESy46uYl8XJ9_mR5j7MuWfagTXAuGio6G8X7VzdgC8kmh9xMjQRQw_gnauo5MNA41vVSSZisr3tA5amquVjsXituGnqjaj_WLmPOx82TqQmZUM_drTK9Fg6MxGNNjq1Hz8pmRn8yhvZYNpRU0K-fj8GP9lALkUj8TkCWw', name: 'park_walk.jpg', date: '3 December 2026' },
+      { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAWhDw4-W6qK49D_rnbmeuef4D-ocgqKJNTshMpk5tIeR9UGOhkzsaSxBUiJZKT9GKju8OxUtrZd8Khspqw9C2kLbSLJHip8n1F4VifraHdRuyeMoI7B142N-q4S6mU4T-BTfpeMpiqf5zZJF2aXVtO0XbPA-KWBnPA8rWa9uNlujsFuQAXOteGOkJfLs4LXK4AIuBpLz2BvxNVR26-VBtzpNbYeGQJLeTzyFgiigZyqd50jJS-YyaJ1fXPzg', name: 'kyoto_autumn.jpg', date: '28 November 2026' }
+    ];
+    let idx = 0;
+
+    function stepPhoto(delta) {
+      idx = (idx + delta + slides.length) % slides.length;
+      document.getElementById('viewer-img').src = slides[idx].src;
+      document.getElementById('viewer-filename').textContent = slides[idx].name;
+      document.getElementById('viewer-date').textContent = slides[idx].date;
+    }
+
+    function toggleFav(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const active = icon.style.fontVariationSettings === "'FILL' 1";
+      icon.style.fontVariationSettings = active ? "'FILL' 0" : "'FILL' 1";
+      btn.classList.toggle('text-dark-primary', !active);
+      showViewerToast(active ? 'Removed from Favorites' : 'Added to Favorites');
+    }
+
+    let timer;
+    function showViewerToast(msg) {
+      const t = document.getElementById('viewer-toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(timer);
+      timer = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+  </script>
+
+
+</body></html>

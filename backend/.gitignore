@@ -1,0 +1,8 @@
+node_modules/
+tmp-uploads/
+.env
+.env.*
+!.env.example
+*.log
+*.session
+*.session-journal

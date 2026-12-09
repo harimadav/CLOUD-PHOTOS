@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — CLOUD PHOTOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-accent': '#5277D8',
+        'success': '#2E9D68',
+        'on-success': '#242424',
+        'warning': '#E5A13A',
+        'on-warning': '#1A1B21',
+        'light-primary': '#4268C5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#0D409F',
+        'light-secondary': '#515D83',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECF6',
+        'light-on-secondary-container': '#202124',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#202124',
+        'light-surface': '#FFFFFF',
+        'light-surface-sidebar': '#FAFAFC',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F1F3F6',
+        'light-surface-container-high': '#E8EAED',
+        'light-on-surface': '#202124',
+        'light-on-surface-variant': '#5F6368',
+        'light-outline': '#747684',
+        'light-outline-variant': '#E8EAED',
+        'light-error': '#C53935',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8C1D1A',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#253B73',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#B9C5F1',
+        'dark-on-secondary': '#222F52',
+        'dark-secondary-container': '#282A30',
+        'dark-on-secondary-container': '#E2E2EA',
+        'dark-background': '#121319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#121319',
+        'dark-surface-sidebar': '#1A1B21',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A30',
+        'dark-on-surface': '#E2E2EA',
+        'dark-on-surface-variant': '#9AA0A6',
+        'dark-outline': '#8E909E',
+        'dark-outline-variant': '#2F313A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes ambientFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.05); }
+    }
+    .animate-ambient { animation: ambientFloat 16s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ambient { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Brand Presentation Panel -->
+    <section aria-label="Brand showcase" class="relative lg:col-span-6 xl:col-span-7 overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-sidebar border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col justify-between">
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-light-primary/15 dark:bg-dark-primary/15 blur-3xl animate-ambient"></div>
+
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../photos-dashboard/PhotosDashboard.html" class="flex items-center gap-gutter-sm">
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" class="fill-light-primary dark:fill-dark-primary-container"></rect>
+            <path d="M9.5 21.5H22.2C24.02 21.5 25.5 20.02 25.5 18.2C25.5 16.53 24.25 15.16 22.63 14.95C22.1 11.86 19.41 9.5 16.17 9.5C12.83 9.5 10.07 12.01 9.67 15.25C7.87 15.56 6.5 17.13 6.5 19.02C6.5 20.39 7.84 21.5 9.5 21.5Z" class="fill-light-on-primary/15 dark:fill-dark-primary/20 stroke-light-on-primary dark:stroke-dark-on-primary-container" stroke-width="1.6" stroke-linejoin="round"></path>
+            <circle cx="16.2" cy="16.2" r="3.2" class="stroke-light-on-primary dark:stroke-dark-primary" stroke-width="1.6"></circle>
+            <path d="M16.2 13V14.4M18.9 14.6L17.7 15.3M18.9 17.8L17.7 17.1M16.2 19.4V18M13.5 17.8L14.7 17.1M13.5 14.6L14.7 15.3" class="stroke-light-on-primary dark:stroke-dark-primary" stroke-width="1.3" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg tracking-tight text-light-on-surface dark:text-dark-on-surface">CLOUD PHOTOS</span>
+        </a>
+      </div>
+
+      <div class="relative z-10 my-gutter-lg lg:my-auto flex flex-col gap-gutter-lg max-w-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Your private gallery, built for longevity.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty max-w-prose">
+            Every registered account has an isolated, private library for original-quality photos, videos, albums, and favorites.
+          </p>
+        </div>
+
+        <div class="hidden sm:grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant shadow-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMl-3JFYsQqOtphALyqVKrTVRP88n1EArRrDpros9-wffs5VLJwoX0lM1D2X8IDy8J5X4sosmC7I2FuN7-ZS_8Oy9tAddMp4_Lo-OIwLsZtpBEHAYUkHri7ApqNHWYmPSg6-UwmAiXh0EyPJ38b3YqLfB6MPFL3-Bkr1anp6bN-x0ll6jVBX-K68XQVwzBF7M_HoBxFkzScx6PINvULtlZLVr4oWtXUuYZo2zYx2CNuG8AokvUcsdhDsg" alt="Morning coffee by window" class="w-full aspect-[3/4] object-cover">
+          </div>
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant shadow-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSTdGgdNT-AFswjTcmIDK1SZScl5nuI-I4etQ4RV2HjnzsGIZrd_XSgf7ATsY3zryBcvazNpk-BcPbsZF-_s5L1rpQwOvX2XoIVdOwA-FE0g6PKnlt03VjhBfaj73P1LWmamYGX22P6rjr1CbSNMZt0NVSZFEv_MNnkccWiN8is1h5lfSNmNs-LPVD-QoiHUdbUoD0zibRtc7Vyqe19M1yrN2PmEplq7_-zDp-WF8SwcnSIAJ5EgppAFriIY4Ry1sf" alt="Golden retriever in sunlight" class="w-full aspect-[3/4] object-cover">
+          </div>
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant shadow-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCC_ZZ4lzAHYiirGydKc-6FjxWOuvTTAEEb1sCaa3xt5_VTp2fgJovwvirv2B8oowHsOKxuSnBQtrtlmEQTP6qAjGByC1MJS6zJDXnH7DyljZ9xSR_m3-E7kK_SYQAKTMeOlvsz8zDhx3D1Ql1kPu1dlZvPf49hnaPd9YBkD3vKn3CTDVXizJLzWMjiGTvpL2W1WQLWPydS8wz1naSEX-O4zwGp4AFtHdZKm5CBuDp-SvLphAlK8D_W1rglFVwLPTg15d-dow" alt="Botanical conservatory" class="w-full aspect-[3/4] object-cover">
+          </div>
+        </div>
+      </div>
+
+      <p data-design-text-token="label-md" class="relative z-10 hidden lg:block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Email verification enabled · Independent private libraries
+      </p>
+    </section>
+
+    <!-- Right Registration Form Panel -->
+    <main class="lg:col-span-6 xl:col-span-5 flex flex-col justify-between p-gutter-md sm:p-gutter-lg lg:p-gutter-xl bg-light-surface dark:bg-dark-background">
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="toggleConfirmView()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[16px]">mark_email_read</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Confirmation screen</span>
+        </button>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle theme" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[16px]">contrast</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Theme</span>
+        </button>
+      </div>
+
+      <div id="register-card" class="w-full max-w-md mx-auto my-gutter-lg flex flex-col gap-gutter-lg">
+        <div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Create your account</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 text-balance">Your memories deserve a place of their own.</p>
+        </div>
+
+        <form onsubmit="handleRegister(event)" class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Display name</span>
+            <input type="text" required placeholder="Elena Rostova" autocomplete="name" class="w-full px-gutter-md py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Email</span>
+            <input type="email" required placeholder="you@example.com" inputmode="email" autocomplete="email" class="w-full px-gutter-md py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <input id="reg-password" type="password" required placeholder="At least 8 characters" autocomplete="new-password" class="w-full pl-gutter-md pr-10 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <button type="button" aria-label="Toggle password visibility" onclick="togglePass(&#39;reg-password&#39;, this)" class="absolute right-gutter-sm p-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <label data-component-id="input-field-password-confirm" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Confirm password</span>
+            <div class="relative flex items-center">
+              <input id="reg-confirm" type="password" required placeholder="Re-enter your password" autocomplete="new-password" oninput="checkPasswordMatch()" class="w-full pl-gutter-md pr-10 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <button type="button" aria-label="Toggle confirm password visibility" onclick="togglePass(&#39;reg-confirm&#39;, this)" class="absolute right-gutter-sm p-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+            <span id="reg-mismatch" role="alert" data-design-text-token="label-md" class="hidden font-label text-label-md text-light-error dark:text-dark-error">Passwords do not match.</span>
+          </label>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-brand-accent dark:hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Account</span>
+          </button>
+        </form>
+
+        <p class="flex flex-wrap items-center justify-center gap-1 text-center text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="body-md">Already have an account?</span>
+          <a href="../login/Login.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline whitespace-nowrap">Sign in</a>
+        </p>
+      </div>
+
+      <!-- Email Confirmation Screen State -->
+      <div id="confirm-card" class="hidden w-full max-w-md mx-auto my-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[32px]">mark_email_unread</span>
+        </div>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Check your email</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xs text-pretty">
+          We&#39;ve sent you a confirmation link. Verify your email address to continue.
+        </p>
+        <a href="../login/Login.html" class="w-full mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-brand-accent">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Return to Sign In</span>
+        </a>
+      </div>
+
+      <footer class="text-center lg:text-left">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Private personal media cloud · CLOUD PHOTOS</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function togglePass(id, btn) {
+      const input = document.getElementById(id);
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      btn.querySelector('span').textContent = isPass ? 'visibility_off' : 'visibility';
+    }
+    function checkPasswordMatch() {
+      const p1 = document.getElementById('reg-password').value;
+      const p2 = document.getElementById('reg-confirm').value;
+      document.getElementById('reg-mismatch').classList.toggle('hidden', !p2 || p1 === p2);
+    }
+    function handleRegister(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('reg-password').value;
+      const p2 = document.getElementById('reg-confirm').value;
+      if (p1 !== p2) {
+        document.getElementById('reg-mismatch').classList.remove('hidden');
+        return;
+      }
+      toggleConfirmView();
+    }
+    function toggleConfirmView() {
+      document.getElementById('register-card').classList.toggle('hidden');
+      document.getElementById('confirm-card').classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Settings (Mobile) — CLOUD PHOTOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-accent': '#5277D8',
+        'success': '#2E9D68',
+        'on-success': '#242424',
+        'warning': '#E5A13A',
+        'on-warning': '#1A1B21',
+        'light-primary': '#4268C5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#0D409F',
+        'light-secondary': '#515D83',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECF6',
+        'light-on-secondary-container': '#202124',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#202124',
+        'light-surface': '#FFFFFF',
+        'light-surface-sidebar': '#FAFAFC',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F1F3F6',
+        'light-surface-container-high': '#E8EAED',
+        'light-on-surface': '#202124',
+        'light-on-surface-variant': '#5F6368',
+        'light-outline': '#747684',
+        'light-outline-variant': '#E8EAED',
+        'light-error': '#C53935',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8C1D1A',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#253B73',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#B9C5F1',
+        'dark-on-secondary': '#222F52',
+        'dark-secondary-container': '#282A30',
+        'dark-on-secondary-container': '#E2E2EA',
+        'dark-background': '#121319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#121319',
+        'dark-surface-sidebar': '#1A1B21',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A30',
+        'dark-on-surface': '#E2E2EA',
+        'dark-on-surface-variant': '#9AA0A6',
+        'dark-outline': '#8E909E',
+        'dark-outline-variant': '#2F313A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 h-14 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../mobile-photos/MobilePhotos.html" class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md">Settings</span>
+      </a>
+    </header>
+
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md pb-24">
+      <!-- Account Card -->
+      <section class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container p-gutter-md flex items-center gap-gutter-md">
+        <span class="w-12 h-12 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center font-title text-title-lg shrink-0">S</span>
+        <div class="min-w-0 flex-1">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">S HARI SHANKAR</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">harishankarism@gmail.com</p>
+        </div>
+      </section>
+
+      <!-- Appearance -->
+      <section class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Appearance</h2>
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high">
+          <button id="m-theme-light" type="button" onclick="applyTheme(&#39;light&#39;)" class="theme-opt py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">Light</button>
+          <button id="m-theme-dark" type="button" onclick="applyTheme(&#39;dark&#39;)" class="theme-opt py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Dark</button>
+          <button id="m-theme-system" type="button" onclick="applyTheme(&#39;system&#39;)" class="theme-opt py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">System</button>
+        </div>
+      </section>
+
+      <!-- Preferences List -->
+      <section class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant">grid_view</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Default timeline zoom</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Day</span>
+        </div>
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant">group</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">People face grouping</span>
+          </div>
+          <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container font-label text-label-md text-light-on-primary-container dark:text-dark-on-primary-container">Enabled</span>
+        </div>
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant">schedule</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Trash retention</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">48 hours</span>
+        </div>
+      </section>
+
+      <!-- Sign Out -->
+      <a href="../login/Login.html" class="w-full py-3 rounded-md border border-light-error/40 dark:border-dark-error/40 bg-light-error-container/30 dark:bg-dark-error-container/30 text-light-error dark:text-dark-error font-label text-label-lg text-center">Sign Out</a>
+    </main>
+
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-sidebar/95 dark:bg-dark-surface-sidebar/95 border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-5 items-center pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] px-1">
+      <a href="../mobile-photos/MobilePhotos.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant py-0.5">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">photo_library</span></span>
+        <span class="font-label text-label-sm">Photos</span>
+      </a>
+      <a href="../mobile-people/MobilePeople.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant py-0.5">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">group</span></span>
+        <span class="font-label text-label-sm">People</span>
+      </a>
+      <a href="../mobile-albums/MobileAlbums.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant py-0.5">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">collections_bookmark</span></span>
+        <span class="font-label text-label-sm">Albums</span>
+      </a>
+      <a href="../mobile-favorites/MobileFavorites.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant py-0.5">
+        <span class="px-3 py-0.5 rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">favorite</span></span>
+        <span class="font-label text-label-sm">Favorites</span>
+      </a>
+      <button type="button" onclick="document.getElementById(&#39;more-sheet&#39;).showModal()" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-on-primary-container py-0.5">
+        <span class="px-3 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">more_horiz</span></span>
+        <span class="font-label text-label-sm">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="more-sheet" class="m-0 mt-auto w-full max-w-none rounded-t-xl border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container p-gutter-md pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop:bg-dark-background/50">
+    <div class="w-10 h-1 rounded-full bg-light-outline-variant dark:bg-dark-outline mx-auto mb-gutter-md"></div>
+    <nav class="flex flex-col gap-1">
+      <a href="../mobile-trash/MobileTrash.html" class="flex items-center gap-gutter-md px-gutter-sm py-3 rounded-md"><span class="material-symbols-outlined text-[20px]">delete</span><span class="font-body text-body-lg">Trash</span></a>
+      <a href="MobileSettings.html" class="flex items-center gap-gutter-md px-gutter-sm py-3 rounded-md text-light-primary dark:text-dark-primary"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-body text-body-lg">Settings</span></a>
+      <a href="../login/Login.html" class="flex items-center gap-gutter-md px-gutter-sm py-3 rounded-md text-light-error dark:text-dark-error"><span class="material-symbols-outlined text-[20px]">logout</span><span class="font-body text-body-lg">Sign Out</span></a>
+    </nav>
+  </dialog>
+
+  <script>
+    function applyTheme(mode) {
+      try { localStorage.setItem('cloudphotos_theme', mode); } catch (_) {}
+      const isDark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+      ['light', 'dark', 'system'].forEach(m => {
+        const b = document.getElementById('m-theme-' + m);
+        b.className = m === mode
+          ? 'theme-opt py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md'
+          : 'theme-opt py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md';
+      });
+    }
+    try {
+      const th = localStorage.getItem('cloudphotos_theme') || 'light';
+      applyTheme(th);
+    } catch (_) {}
+  </script>
+
+
+</body></html>

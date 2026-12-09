@@ -1,0 +1,58 @@
+:root {
+  /* Brand & Semantic */
+  --cp-brand-accent: #5277d8;
+  --cp-success: #2e9d68;
+  --cp-warning: #e5a13a;
+
+  /* Light Theme */
+  --cp-primary: #4268c5;
+  --cp-on-primary: #ffffff;
+  --cp-primary-container: #eef0ff;
+  --cp-on-primary-container: #0d409f;
+  --cp-bg-canvas: #ffffff;
+  --cp-bg-sidebar: #fafafc;
+  --cp-bg-surface-low: #f7f8fa;
+  --cp-bg-surface: #f1f3f6;
+  --cp-bg-surface-high: #e8eaed;
+  --cp-text-primary: #202124;
+  --cp-text-secondary: #5f6368;
+  --cp-outline: #747684;
+  --cp-border-subtle: #e8eaed;
+  --cp-error: #c53935;
+  --cp-error-container: #fdecec;
+  --cp-on-error-container: #8c1d1a;
+
+  /* Layout & Radii */
+  --cp-sidebar-width: 240px;
+  --cp-header-height: 64px;
+  --cp-radius-sm: 4px;
+  --cp-radius-md: 8px;
+  --cp-radius-lg: 12px;
+  --cp-radius-xl: 16px;
+  --cp-radius-2xl: 24px;
+  --cp-radius-full: 9999px;
+
+  /* Motion */
+  --cp-motion-state: 120ms ease-out;
+  --cp-motion-enter: 220ms cubic-bezier(0.2, 0, 0, 1);
+  --cp-motion-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
+}
+
+.dark {
+  --cp-primary: #b3c5ff;
+  --cp-on-primary: #002b75;
+  --cp-primary-container: #253b73;
+  --cp-on-primary-container: #dbe1ff;
+  --cp-bg-canvas: #121319;
+  --cp-bg-sidebar: #1a1b21;
+  --cp-bg-surface-low: #1a1b21;
+  --cp-bg-surface: #1e1f26;
+  --cp-bg-surface-high: #282a30;
+  --cp-text-primary: #e2e2ea;
+  --cp-text-secondary: #9aa0a6;
+  --cp-outline: #8e909e;
+  --cp-border-subtle: #2f313a;
+  --cp-error: #ffb4ab;
+  --cp-error-container: #5c1414;
+  --cp-on-error-container: #ffdad6;
+}

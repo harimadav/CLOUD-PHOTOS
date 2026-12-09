@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Search (Mobile) — CLOUD PHOTOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-accent': '#5277D8',
+        'success': '#2E9D68',
+        'on-success': '#242424',
+        'warning': '#E5A13A',
+        'on-warning': '#1A1B21',
+        'light-primary': '#4268C5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#0D409F',
+        'light-secondary': '#515D83',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECF6',
+        'light-on-secondary-container': '#202124',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#202124',
+        'light-surface': '#FFFFFF',
+        'light-surface-sidebar': '#FAFAFC',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F1F3F6',
+        'light-surface-container-high': '#E8EAED',
+        'light-on-surface': '#202124',
+        'light-on-surface-variant': '#5F6368',
+        'light-outline': '#747684',
+        'light-outline-variant': '#E8EAED',
+        'light-error': '#C53935',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8C1D1A',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#253B73',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#B9C5F1',
+        'dark-on-secondary': '#222F52',
+        'dark-secondary-container': '#282A30',
+        'dark-on-secondary-container': '#E2E2EA',
+        'dark-background': '#121319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#121319',
+        'dark-surface-sidebar': '#1A1B21',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A30',
+        'dark-on-surface': '#E2E2EA',
+        'dark-on-surface-variant': '#9AA0A6',
+        'dark-outline': '#8E909E',
+        'dark-outline-variant': '#2F313A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Search Header -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm flex items-center gap-gutter-xs">
+      <a href="../mobile-photos/MobilePhotos.html" aria-label="Back" class="w-10 h-10 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0">
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <form onsubmit="event.preventDefault()" class="relative flex items-center flex-1 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined pl-gutter-sm pr-gutter-xs text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant">search</span>
+        <input id="mobile-search-input" type="search" value="IMG_2026" oninput="filterMobileSearch(this.value)" placeholder="Search photos and videos" class="w-full bg-transparent border-0 text-body-md text-light-on-surface dark:text-dark-on-surface focus:ring-0 pr-gutter-sm">
+        <button type="button" onclick="applyChip(&#39;&#39;)" aria-label="Clear search" class="pr-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </form>
+    </header>
+
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md pb-gutter-xl">
+      <!-- Quick Filter Chips -->
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <button type="button" onclick="applyChip(&#39;IMG_2026&#39;)" class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm">IMG_2026</button>
+        <button type="button" onclick="applyChip(&#39;Hari&#39;)" class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">Hari</button>
+        <button type="button" onclick="applyChip(&#39;December 2026&#39;)" class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">December 2026</button>
+      </div>
+
+      <p id="mobile-search-count" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4 matching items</p>
+
+      <!-- Results Grid -->
+      <div id="mobile-search-grid" class="grid grid-cols-3 gap-1.5">
+        <a href="../mobile-viewer/MobileViewer.html" data-q="img_2026_1202.jpg december 2026" class="search-tile aspect-square rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJKy7wePj_qhERpXnjd6caa_SJ9eih0pH7B1VnjhLbfym9ozVg220AVcu1ZjD5IPp1vQ1o5ygUOwWBCZrQ4ZgleKQKkXgSapvqbRqQo6QdRFxKdGBYchTmW_sPT6z4GqwrKDY8IFgn9z9L6AzkWeBb1NGptczDLIRirvs48fjN9DBuA6MqP5HaMahh1uQp-GuWyVLmg34f6-Hfxe_qSlwJwk8EMiDfOkNUR2diKn-6iLiouYkKdgcJqKTVwerd" alt="IMG_2026_1202.jpg" class="w-full h-full object-cover">
+        </a>
+        <a href="../mobile-viewer/MobileViewer.html" data-q="img_2026_1201.jpg hari december 2026" class="search-tile aspect-square rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCc2NTjIO4d5RZnC95LJrDw_MyfKzTFSnfsLsZJKaB0Q_GK9mueKM4jAQyCMTsQaM06pXrlNkGgEe1lA6zde8H_7cTihW1xAi-kiyggiM9imzS-0HiH8-7CDcwD--oeMSOGzDm54XQNyBWHipZMaXwpLXbHj6CDBQ1lxcfEAikwlwDvb0fuZQBfJCB333vz8_S-HsvBwcbZctZjAMjfQJ4f3kAebHSoKlKOmtUbVEzInTlYiE" alt="Hari" class="w-full h-full object-cover">
+        </a>
+        <a href="../mobile-viewer/MobileViewer.html" data-q="img_2026_1128.jpg kyoto" class="search-tile aspect-square rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWhDw4-W6qK49D_rnbmeuef4D-ocgqKJNTshMpk5tIeR9UGOhkzsaSxBUiJZKT9GKju8OxUtrZd8Khspqw9C2kLbSLJHip8n1F4VifraHdRuyeMoI7B142N-q4S6mU4T-BTfpeMpiqf5zZJF2aXVtO0XbPA-KWBnPA8rWa9uNlujsFuQAXOteGOkJfLs4LXK4AIuBpLz2BvxNVR26-VBtzpNbYeGQJLeTzyFgiigZyqd50jJS-YyaJ1fXPzg" alt="IMG_2026_1128.jpg" class="w-full h-full object-cover">
+        </a>
+        <a href="../mobile-viewer/MobileViewer.html" data-q="img_2026_1119.jpg greenhouse" class="search-tile aspect-square rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnlNe61NzcUAD6_PP90D0yduUOte2MbJhy0Bwspl2NW0z41JeGG-zsfRamdBq4zl1QG-tzZWT9PRRwwq_a2uQIvoECe3UEgu4I0qZnYa1n3IRYKbdOV0n2oIohKHgoL1jSZ7wMynu_EvV255v2Dn9XJlQezGYopnI4OXg-dWZoucSG64Xm7OWhZKjuroi8zmQoFeMjoTWdz3F9HlHMrJdnHeQtnOYihgSxnpqa-8meg4ddUbO7TV1no4BWBIgN7vmhJah-Gg" alt="IMG_2026_1119.jpg" class="w-full h-full object-cover">
+        </a>
+      </div>
+
+      <div id="mobile-search-empty" class="hidden flex-1 flex flex-col items-center justify-center text-center py-section gap-gutter-sm">
+        <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant dark:text-dark-on-surface-variant">search_off</span>
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">No matching files found</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Try another filename, person, or date.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function applyChip(val) {
+      document.getElementById('mobile-search-input').value = val;
+      filterMobileSearch(val);
+    }
+    function filterMobileSearch(q) {
+      const term = (q || '').trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll('.search-tile').forEach(el => {
+        const match = !term || el.dataset.q.includes(term);
+        el.classList.toggle('hidden', !match);
+        if (match) shown++;
+      });
+      document.getElementById('mobile-search-count').textContent = shown + (shown === 1 ? ' matching item' : ' matching items');
+      document.getElementById('mobile-search-empty').classList.toggle('hidden', shown > 0);
+    }
+    try {
+      const th = localStorage.getItem('cloudphotos_theme');
+      if (th) document.documentElement.classList.toggle('dark', th === 'dark');
+    } catch (_) {}
+  </script>
+
+
+</body></html>

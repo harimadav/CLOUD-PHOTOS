@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photos (Mobile) — CLOUD PHOTOS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-accent': '#5277D8',
+        'success': '#2E9D68',
+        'on-success': '#242424',
+        'warning': '#E5A13A',
+        'on-warning': '#1A1B21',
+        'light-primary': '#4268C5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#0D409F',
+        'light-secondary': '#515D83',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8ECF6',
+        'light-on-secondary-container': '#202124',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#202124',
+        'light-surface': '#FFFFFF',
+        'light-surface-sidebar': '#FAFAFC',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F1F3F6',
+        'light-surface-container-high': '#E8EAED',
+        'light-on-surface': '#202124',
+        'light-on-surface-variant': '#5F6368',
+        'light-outline': '#747684',
+        'light-outline-variant': '#E8EAED',
+        'light-error': '#C53935',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8C1D1A',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#253B73',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#B9C5F1',
+        'dark-on-secondary': '#222F52',
+        'dark-secondary-container': '#282A30',
+        'dark-on-secondary-container': '#E2E2EA',
+        'dark-background': '#121319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#121319',
+        'dark-surface-sidebar': '#1A1B21',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A30',
+        'dark-on-surface': '#E2E2EA',
+        'dark-on-surface-variant': '#9AA0A6',
+        'dark-outline': '#8E909E',
+        'dark-outline-variant': '#2F313A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Compact Mobile Header (Icon + CLOUD PHOTOS only, no subtitle) -->
+    <header class="sticky top-0 z-20 h-14 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../photos-dashboard/PhotosDashboard.html" class="flex items-center gap-gutter-sm">
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" class="fill-light-primary dark:fill-dark-primary-container"></rect>
+          <path d="M9.5 21.5H22.2C24.02 21.5 25.5 20.02 25.5 18.2C25.5 16.53 24.25 15.16 22.63 14.95C22.1 11.86 19.41 9.5 16.17 9.5C12.83 9.5 10.07 12.01 9.67 15.25C7.87 15.56 6.5 17.13 6.5 19.02C6.5 20.39 7.84 21.5 9.5 21.5Z" class="fill-light-on-primary/15 dark:fill-dark-primary/20 stroke-light-on-primary dark:stroke-dark-on-primary-container" stroke-width="1.6" stroke-linejoin="round"></path>
+          <circle cx="16.2" cy="16.2" r="3.2" class="stroke-light-on-primary dark:stroke-dark-primary" stroke-width="1.6"></circle>
+          <path d="M16.2 13V14.4M18.9 14.6L17.7 15.3M18.9 17.8L17.7 17.1M16.2 19.4V18M13.5 17.8L14.7 17.1M13.5 14.6L14.7 15.3" class="stroke-light-on-primary dark:stroke-dark-primary" stroke-width="1.3" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight text-light-on-surface dark:text-dark-on-surface">CLOUD PHOTOS</span>
+      </a>
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../search/SearchResults.html" aria-label="Search by filename, month, year, or date" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </a>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle theme" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[20px]">contrast</span>
+        </button>
+        <a href="../settings/Settings.html" aria-label="Account settings">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC76w1-UAXfIU7gGmuaThp98sT6a60VfuhmMFLUsY-7kAYFQHIqoPmDSbn6ArViia33tOTL0ml8NcPx5oEuwnuseMj8nAkPeJnJ6qXY33OYOpplWw0BT8G9ct9dGZRrnf6e7hrbnGB88PTRn-jzT6ATbNpLSeQrloyTFN8xxjNQ5Ix0xPMWr_wG5MHxV7Fm_DZvhdkDwFjlHsWaNtVo6ZkElGNNOjhSI8a2Pdovlo84dDbKXXiSNQ" alt="Elena Rostova" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant">
+        </a>
+      </div>
+    </header>
+
+    <!-- Mobile Gallery Content -->
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md pb-20">
+      <!-- Timeline Selector -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Photos</h1>
+        <div id="mobile-zoom-group" role="group" aria-label="Chronological zoom" class="inline-flex items-center p-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" onclick="setMobileZoom(&#39;day&#39;, this)" class="zoom-pill px-gutter-sm py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors">Day</button>
+          <button type="button" onclick="setMobileZoom(&#39;week&#39;, this)" class="zoom-pill px-gutter-sm py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Week</button>
+          <button type="button" onclick="setMobileZoom(&#39;month&#39;, this)" class="zoom-pill px-gutter-sm py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Month</button>
+          <button type="button" onclick="setMobileZoom(&#39;year&#39;, this)" class="zoom-pill px-gutter-sm py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Year</button>
+        </div>
+      </div>
+
+      <!-- Date Group 1 -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 id="mobile-heading-1" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">December 2, 2026</h2>
+        <div id="mobile-grid-1" class="grid grid-cols-2 gap-gutter-xs transition-all">
+          <a href="../media-preview/MediaPreview.html" class="aspect-square rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsc3ckYV4WCiD5yTKY5GtrnNNYhAdKEThNn7C6Bb3ko7dcQDD1CgLdYESdRen_LmEWnmr3sCWDRkvRlxSV1UGNrt7Icv-TR1Prv30QU4FUuKZPI0_fqxJw321x5R9WGXwQDabxQ5YJ9m1I_rM6EZNJwVSbxPUc7BT5rBT5VjouuWB5rdIC-URn0lU0BfMfZ1OSE0UyhPph_GqVKCZnzZIFlnXnW_NOqN8ib1JY0j_SG7X_W18rp20PDKqlhFYi" alt="Alpine lake" class="w-full h-full object-cover">
+          </a>
+          <a href="../media-preview/MediaPreview.html" class="relative aspect-square rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVP2xa9urYQpzCs8hfiNrh39CPr2wf_Pn_cCZC9kO_jCJ1_8ntNcecNI-_92IIkOZ6_SEL2HuhN1Ux8Kh20LsR56HMOf_NfjCB6VOnTgviqFVSN0YI9nBtsR8uA_doDl3snXTUgKiFqNvP_cIOm3jiZ42sxcbhPY5PHDc9ZZ9lCVSK_y19lmcWKhrQ7xrV0tDrIQT--uC80AGCiy9KKfQ8yujKtWpPZiCMVOBMQWMiiFcLvL2NrDf_Kv_UYUVUog" alt="Coastal sunset video" class="w-full h-full object-cover">
+            <span class="absolute top-gutter-xs right-gutter-xs px-1.5 py-0.5 rounded-full bg-dark-background/75 text-dark-on-surface font-label text-label-sm tabular-nums">01:24</span>
+          </a>
+          <a href="../media-preview/MediaPreview.html" class="aspect-square rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMl-3JFYsQqOtphALyqVKrTVRP88n1EArRrDpros9-wffs5VLJwoX0lM1D2X8IDy8J5X4sosmC7I2FuN7-ZS_8Oy9tAddMp4_Lo-OIwLsZtpBEHAYUkHri7ApqNHWYmPSg6-UwmAiXh0EyPJ38b3YqLfB6MPFL3-Bkr1anp6bN-x0ll6jVBX-K68XQVwzBF7M_HoBxFkzScx6PINvULtlZLVr4oWtXUuYZo2zYx2CNuG8AokvUcsdhDsg" alt="Cafe" class="w-full h-full object-cover">
+          </a>
+          <a href="../media-preview/MediaPreview.html" class="aspect-square rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSTdGgdNT-AFswjTcmIDK1SZScl5nuI-I4etQ4RV2HjnzsGIZrd_XSgf7ATsY3zryBcvazNpk-BcPbsZF-_s5L1rpQwOvX2XoIVdOwA-FE0g6PKnlt03VjhBfaj73P1LWmamYGX22P6rjr1CbSNMZt0NVSZFEv_MNnkccWiN8is1h5lfSNmNs-LPVD-QoiHUdbUoD0zibRtc7Vyqe19M1yrN2PmEplq7_-zDp-WF8SwcnSIAJ5EgppAFriIY4Ry1sf" alt="Golden retriever" class="w-full h-full object-cover">
+          </a>
+        </div>
+      </section>
+
+      <!-- Date Group 2 -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 id="mobile-heading-2" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">November 28, 2026</h2>
+        <div id="mobile-grid-2" class="grid grid-cols-2 gap-gutter-xs transition-all">
+          <a href="../media-preview/MediaPreview.html" class="aspect-square rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPbme6J_gscKkmThTD6s4V5lHCMGLyCNLrqpxf7XeVe8VGPaJusYVMKHddEWH17vjps6aF46AG4AohaE6AVU2QyzfeHyOcu7obKTHo9QMVaBtfG8wDFAhWUXuJkBWHIMBCsi4FMhyPKKf5dpRmVkffVa5QBpcXdzfELWyzj9RrqnG0AkrtcUrGjyUCLes7GtMH4nWlVMiMMccO-_Nt2gG8U-FaDfq8Q9OiQnoYpNOJAGPhEoJJ5kyv-9N99w" alt="Kyoto" class="w-full h-full object-cover">
+          </a>
+          <a href="../media-preview/MediaPreview.html" class="aspect-square rounded overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLStJiqEs9a9ngcX4DfRI-gIdF_R7myHCYD1LnLZtYxICvFxxSQMWMPK9MU57CZ6WPbDNj63jAg_04W8utR2V54mJzKzPNGc9WGQwByNA5TwuQTAPikLNahurIek0p5-ulV_D5EYx1tr38m1mzoA0Ir850804QiId2YufI8mo45ejSbL9NJGPtaqNTfeFN2XnfOAY1uPHJ27s8CBSQEYUtCOeEK2vdyriSZrXk0g0rC0_KUDDd9CgX50EZgre8mErAWNEgrA" alt="Greenhouse" class="w-full h-full object-cover">
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav aria-label="Mobile navigation" class="fixed bottom-0 inset-x-0 h-16 bg-light-surface-sidebar dark:bg-dark-surface-sidebar border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-4 items-center px-gutter-xs z-20">
+      <a href="MobilePhotos.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">photo_library</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Photos</span>
+      </a>
+      <a href="../albums/Albums.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">collections_bookmark</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Albums</span>
+      </a>
+      <a href="../favorites/Favorites.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">favorite</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Favorites</span>
+      </a>
+      <a href="../trash/Trash.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">delete</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Trash</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function setMobileZoom(mode, btn) {
+      document.querySelectorAll('.zoom-pill').forEach(pill => {
+        pill.className = 'zoom-pill px-gutter-sm py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors';
+      });
+      btn.className = 'zoom-pill px-gutter-sm py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors';
+
+      const g1 = document.getElementById('mobile-grid-1');
+      const g2 = document.getElementById('mobile-grid-2');
+      const h1 = document.getElementById('mobile-heading-1');
+      const h2 = document.getElementById('mobile-heading-2');
+
+      if (mode === 'day') {
+        g1.className = 'grid grid-cols-2 gap-gutter-xs transition-all';
+        g2.className = 'grid grid-cols-2 gap-gutter-xs transition-all';
+        h1.textContent = 'December 2, 2026';
+        h2.textContent = 'November 28, 2026';
+      } else if (mode === 'week') {
+        g1.className = 'grid grid-cols-3 gap-gutter-xs transition-all';
+        g2.className = 'grid grid-cols-3 gap-gutter-xs transition-all';
+        h1.textContent = 'Nov 30 – Dec 6, 2026';
+        h2.textContent = 'Nov 23 – Nov 29, 2026';
+      } else if (mode === 'month') {
+        g1.className = 'grid grid-cols-4 gap-1 transition-all';
+        g2.className = 'grid grid-cols-4 gap-1 transition-all';
+        h1.textContent = 'December 2026';
+        h2.textContent = 'November 2026';
+      } else {
+        g1.className = 'grid grid-cols-5 gap-1 transition-all';
+        g2.className = 'grid grid-cols-5 gap-1 transition-all';
+        h1.textContent = '2026';
+        h2.textContent = '2025';
+      }
+    }
+    (function syncProfile() {
+      const av = localStorage.getItem('cloudphotos_avatar');
+      const th = localStorage.getItem('cloudphotos_theme');
+      if (av) document.querySelectorAll('img[alt="Elena Rostova"]').forEach(img => img.src = av);
+      if (th) document.documentElement.classList.toggle('dark', th === 'dark');
+    })();
+  </script>
+
+
+</body></html>
