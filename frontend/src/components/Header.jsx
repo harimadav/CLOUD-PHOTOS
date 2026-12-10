@@ -13,6 +13,12 @@ export function Header({ onOpenMenu }) {
     profile?.display_name || user?.user_metadata?.display_name || user?.email?.split('@')[0] || 'User';
 
   useEffect(() => {
+    if (location.pathname !== '/search') {
+      setSearchQuery('');
+    }
+  }, [location.pathname]);
+
+  useEffect(() => {
     const trimmed = searchQuery.trim();
     const timer = setTimeout(() => {
       if (trimmed) {

@@ -271,8 +271,8 @@ export function MediaPreviewModal({
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
-          <div className="flex items-center gap-1 mr-1">
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div className="hidden sm:flex items-center gap-1 mr-1">
             <button
               type="button"
               onClick={() =>
@@ -339,7 +339,7 @@ export function MediaPreviewModal({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-white/10 hover:bg-white/20 disabled:opacity-50 cursor-pointer"
               >
                 <MaterialSymbolsIcon name="download" size={18} />
-                <span>{downloading ? 'Downloading...' : 'Download'}</span>
+                <span className="hidden sm:inline">{downloading ? 'Downloading...' : 'Download'}</span>
               </button>
             </>
           )}
