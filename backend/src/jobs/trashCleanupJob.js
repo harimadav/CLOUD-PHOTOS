@@ -6,6 +6,10 @@ import { disconnectTelegramClient } from '../integrations/telegram/telegramClien
 
 const DEFAULT_BATCH_SIZE = Number(process.env.TRASH_CLEANUP_BATCH_SIZE) || 25;
 const DEFAULT_CONCURRENCY = Math.min(3, Math.max(1, Number(process.env.TRASH_CLEANUP_CONCURRENCY) || 2));
+const DEFAULT_INTERVAL_MS = Math.max(60_000, Number(process.env.TRASH_CLEANUP_INTERVAL_MS) || 15 * 60 * 1000);
+
+let cleanupTimer = null;
+let cleanupInProgress = false;
 
 export async function runTrashCleanup(
   {
@@ -85,6 +89,43 @@ export async function runTrashCleanup(
   summary.durationMs = Date.now() - startedAt;
   logger.info('Trash cleanup completed', summary);
   return summary;
+}
+
+export function startTrashCleanupScheduler({ intervalMs = DEFAULT_INTERVAL_MS } = {}) {
+  if (cleanupTimer) return;
+
+  const runSafely = async () => {
+    if (cleanupInProgress) return;
+    cleanupInProgress = true;
+    try {
+      await runTrashCleanup();
+    } catch (err) {
+      logger.error('Scheduled trash cleanup failed', { message: err?.message || 'Unknown error' });
+    } finally {
+      cleanupInProgress = false;
+    }
+  };
+
+  // Run once shortly after startup, then on the configured interval
+  const initialDelay = setTimeout(() => {
+    void runSafely();
+  }, 5000);
+  if (typeof initialDelay.unref === 'function') initialDelay.unref();
+
+  cleanupTimer = setInterval(() => {
+    void runSafely();
+  }, intervalMs);
+  if (typeof cleanupTimer.unref === 'function') cleanupTimer.unref();
+
+  logger.info('Trash cleanup scheduler started', { intervalMs });
+}
+
+export function stopTrashCleanupScheduler() {
+  if (cleanupTimer) {
+    clearInterval(cleanupTimer);
+    cleanupTimer = null;
+    logger.info('Trash cleanup scheduler stopped');
+  }
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;

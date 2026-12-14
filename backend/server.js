@@ -9,6 +9,10 @@ import {
   startFaceProcessingWorker,
   stopFaceProcessingWorker,
 } from './src/jobs/faceProcessingWorker.js';
+import {
+  startTrashCleanupScheduler,
+  stopTrashCleanupScheduler,
+} from './src/jobs/trashCleanupJob.js';
 
 const server = app.listen(env.port, '0.0.0.0', () => {
   logger.info(`Telegram Photos Cloud backend listening on http://0.0.0.0:${env.port}`);
@@ -20,11 +24,15 @@ const server = app.listen(env.port, '0.0.0.0', () => {
   if (process.env.DISABLE_IN_PROCESS_FACE_WORKER !== 'true') {
     startFaceProcessingWorker();
   }
+  if (process.env.DISABLE_IN_PROCESS_TRASH_CLEANUP !== 'true') {
+    startTrashCleanupScheduler();
+  }
 });
 
 async function shutdown(signal) {
   logger.info(`Received ${signal}, shutting down gracefully`);
   stopFaceProcessingWorker();
+  stopTrashCleanupScheduler();
   await disconnectTelegramClient();
   server.close(() => {
     process.exit(0);
